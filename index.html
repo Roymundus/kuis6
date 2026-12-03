@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulasi Bank Soal Matematika Kelas 6 SD — Pecahan, Rasio, Kubus &amp; Balok</title>
+  <title>Simulasi Uji Coba ASAS Matematika Kelas 6 SD</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
     .frac {
       display: inline-flex;
       flex-direction: column;
@@ -17,8 +16,7 @@
       vertical-align: middle;
       margin: 0 2px;
       line-height: 1.05;
-      font-size: 0.88em;
-      font-weight: 600;
+      font-size: 0.92em;
     }
     .frac .num {
       border-bottom: 1.5px solid currentColor;
@@ -27,712 +25,1238 @@
     .frac .den {
       padding: 1px 3px 0;
     }
-    canvas#scratchCanvas { touch-action: none; }
+    .scratch-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
 
-  <!-- Top Navigation Header -->
-  <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-teal-900 text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-teal-200 font-extrabold text-base">
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-cyan-700 text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
           6
         </div>
-        <div>
-          <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">Simulasi Bank Soal Matematika Kelas 6 SD</h1>
-          <p class="text-[11px] text-blue-200">Pecahan &amp; Desimal &bull; Rasio &bull; Kubus &amp; Balok (45 Soal)</p>
+        <div class="min-w-0">
+          <h1 class="font-bold text-slate-900 text-base sm:text-lg truncate">Simulasi ASAS Matematika Kelas 6 SD</h1>
+          <p class="text-xs text-slate-500 truncate">50 Soal Sesuai 25 Indikator Kisi-Kisi ASAS</p>
         </div>
       </div>
-
-      <div id="headerLiveControls" class="hidden flex items-center gap-2 sm:gap-3">
-        <div id="timerBox" class="hidden px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm font-bold tabular-nums flex items-center gap-1.5">
-          <span>&#9201;</span> <span id="timerText">45:00</span>
+      <div id="headerControls" class="hidden items-center gap-2 shrink-0">
+        <div id="timerBadge" class="hidden px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-semibold text-sm tabular-nums">
+          00:00
         </div>
-        <button id="btnToggleScratch" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition">
+        <button id="btnToggleScratch" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition">
           Papan Coretan
         </button>
-        <button id="btnFinishExam" type="button" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
-          Selesai &amp; Nilai
+        <button id="btnOpenFinish" type="button" class="px-3.5 py-1.5 rounded-lg bg-cyan-700 hover:bg-cyan-800 text-white text-sm font-semibold transition shadow-sm">
+          Selesai
         </button>
       </div>
     </div>
   </header>
 
-  <!-- VIEW 1: START / CONFIG SCREEN -->
-  <section id="viewStart" class="max-w-4xl w-full mx-auto px-4 py-8 flex-1 flex flex-col justify-center">
-    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
-      <div class="text-center space-y-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold">CBT Interaktif Kelas 6 SD</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Siap Latihan Matematika?</h2>
-        <p class="text-sm text-slate-600 max-w-xl mx-auto">Pilih paket soal, tingkat kesulitan, dan mode pengerjaan di bawah ini. Seluruh 45 soal beserta 14 gambar diagram sudah siap dikerjakan!</p>
-      </div>
+  <main class="max-w-6xl mx-auto px-4 py-6">
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Student Name & Mode -->
-        <div class="space-y-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-          <div>
-            <label for="inpStudentName" class="block text-xs font-bold text-slate-700 mb-1">Nama Siswa (Opsional)</label>
-            <input id="inpStudentName" type="text" placeholder="Contoh: Siti / Budi" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          </div>
-
-          <div>
-            <span class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Mode Pengerjaan</span>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" data-simmode="latihan" class="simmode-btn p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition">
-                <div class="text-xs font-bold text-blue-900">Mode Latihan</div>
-                <div class="text-[11px] text-slate-600 mt-0.5">Langsung cek benar/salah &amp; lihat pembahasan.</div>
-              </button>
-              <button type="button" data-simmode="ujian" class="simmode-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-left hover:border-slate-300 transition">
-                <div class="text-xs font-bold text-slate-900">Simulasi Ujian</div>
-                <div class="text-[11px] text-slate-600 mt-0.5">Pakai timer &amp; nilai muncul di akhir.</div>
-              </button>
-            </div>
-          </div>
-
-          <div id="timerConfigWrap" class="hidden">
-            <label for="selDuration" class="block text-xs font-bold text-slate-700 mb-1">Durasi Timer Ujian</label>
-            <select id="selDuration" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white">
-              <option value="20">20 Menit (Paket Singkat)</option>
-              <option value="45" selected>45 Menit (Standar)</option>
-              <option value="60">60 Menit (Santai)</option>
-              <option value="0">Tanpa Timer</option>
-            </select>
-          </div>
+    <!-- ==================== START SCREEN ==================== -->
+    <section id="screenStart" class="max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-cyan-800 to-teal-700 px-6 py-6 text-white">
+          <span class="inline-block px-2.5 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase mb-2">
+            Uji Coba Mandiri &amp; Simulasi CBT
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold leading-tight">Latihan ASAS Matematika Kelas 6</h2>
+          <p class="text-cyan-100 text-sm sm:text-base mt-1.5">
+            Mencakup seluruh 25 indikator kisi-kisi: konversi satuan, operasi hitung &amp; akar kuadrat, bangun datar &amp; ruang bergambar, hingga soal cerita berpapasan.
+          </p>
         </div>
 
-        <!-- Topic & Difficulty Filters -->
-        <div class="space-y-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+        <div class="p-6 space-y-6">
+          <!-- Nama Siswa -->
           <div>
-            <span class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Materi</span>
-            <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" data-fcat="all" class="fcat-btn px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white transition">Semua Bab (45)</button>
-              <button type="button" data-fcat="pecahan" class="fcat-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Pecahan &amp; Desimal</button>
-              <button type="button" data-fcat="rasio" class="fcat-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Rasio &amp; Skala</button>
-              <button type="button" data-fcat="kubus" class="fcat-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Kubus &amp; Balok</button>
+            <label for="inputStudentName" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Siswa (Opsional)</label>
+            <input id="inputStudentName" type="text" placeholder="Contoh: Nadhira / Kelas 6A"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-600 focus:border-cyan-600" />
+          </div>
+
+          <!-- Pilih Paket -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Pilih Paket Soal</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="pkgGroup">
+              <button type="button" data-pkg="A" class="pkg-btn text-left p-3.5 rounded-xl border-2 border-cyan-600 bg-cyan-50/70 transition">
+                <div class="font-bold text-slate-900 text-sm">Paket A (PG)</div>
+                <div class="text-xs text-slate-600 mt-0.5">25 Soal Pilihan Ganda A–D (Kisi-kisi 1–25)</div>
+              </button>
+              <button type="button" data-pkg="B" class="pkg-btn text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition">
+                <div class="font-bold text-slate-900 text-sm">Paket B (Isian)</div>
+                <div class="text-xs text-slate-600 mt-0.5">25 Soal Isian Singkat otomatis dinilai</div>
+              </button>
+              <button type="button" data-pkg="ALL" class="pkg-btn text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition">
+                <div class="font-bold text-slate-900 text-sm">Semua Paket</div>
+                <div class="text-xs text-slate-600 mt-0.5">50 Soal lengkap (Paket A + Paket B)</div>
+              </button>
             </div>
           </div>
 
+          <!-- Pilih Mode -->
           <div>
-            <span class="block text-xs font-bold text-slate-700 mb-1.5">Tingkat Kesulitan</span>
-            <div class="grid grid-cols-4 gap-1.5">
-              <button type="button" data-flvl="all" class="flvl-btn px-2 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition">Semua</button>
-              <button type="button" data-flvl="Mudah" class="flvl-btn px-2 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-emerald-700 hover:bg-emerald-50 transition">Mudah</button>
-              <button type="button" data-flvl="Sedang" class="flvl-btn px-2 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-amber-700 hover:bg-amber-50 transition">Sedang</button>
-              <button type="button" data-flvl="Susah" class="flvl-btn px-2 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-rose-700 hover:bg-rose-50 transition">Susah</button>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Pilih Mode Pengerjaan</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="modeGroup">
+              <button type="button" data-mode="practice" class="mode-btn text-left p-3.5 rounded-xl border-2 border-cyan-600 bg-cyan-50/70 transition">
+                <div class="font-bold text-slate-900 text-sm">Mode Latihan</div>
+                <div class="text-xs text-slate-600 mt-0.5">Cek jawaban langsung beserta pembahasan langkah demi langkah.</div>
+              </button>
+              <button type="button" data-mode="exam" class="mode-btn text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition">
+                <div class="font-bold text-slate-900 text-sm">Simulasi Ujian ASAS</div>
+                <div class="text-xs text-slate-600 mt-0.5">Dengan timer hitung mundur; nilai &amp; pembahasan tampil di akhir.</div>
+              </button>
             </div>
           </div>
 
-          <div class="pt-1 flex items-center justify-between text-xs bg-white rounded-xl px-3 py-2 border border-slate-200">
-            <span class="text-slate-600 font-medium">Total soal terpilih:</span>
-            <span id="previewCount" class="font-extrabold text-blue-700 text-sm">45 Soal</span>
+          <!-- Filter & Timer -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="selectLevel" class="block text-sm font-semibold text-slate-700 mb-1.5">Filter Tingkat Kesulitan</label>
+              <select id="selectLevel" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-cyan-600">
+                <option value="ALL">Semua Tingkat (Mudah, Sedang, Sulit)</option>
+                <option value="Mudah">Hanya Mudah</option>
+                <option value="Sedang">Hanya Sedang</option>
+                <option value="Sulit">Hanya Sulit</option>
+              </select>
+            </div>
+            <div id="timerOptionBox" class="hidden">
+              <label for="selectTimer" class="block text-sm font-semibold text-slate-700 mb-1.5">Durasi Timer Ujian</label>
+              <select id="selectTimer" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-cyan-600">
+                <option value="30">30 Menit</option>
+                <option value="45" selected>45 Menit</option>
+                <option value="60">60 Menit</option>
+                <option value="0">Tanpa Batas Waktu</option>
+              </select>
+            </div>
           </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer select-none">
+              <input id="chkShuffle" type="checkbox" class="w-4 h-4 rounded text-cyan-700 focus:ring-cyan-600" />
+              <span>Acak urutan soal</span>
+            </label>
+            <div id="selectedCountInfo" class="text-xs font-medium text-slate-500">25 soal siap dikerjakan</div>
+          </div>
+
+          <button id="btnStart" type="button" class="w-full py-3.5 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white font-bold text-base shadow-sm transition">
+            Mulai Uji Coba Sekarang
+          </button>
         </div>
       </div>
+    </section>
 
-      <div class="flex justify-center pt-1">
-        <button id="btnStartSim" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white font-bold text-sm sm:text-base shadow-md transition">
-          Mulai Simulasi Sekarang &rarr;
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIEW 2: ACTIVE CBT WORKSPACE -->
-  <section id="viewExam" class="hidden max-w-7xl w-full mx-auto px-4 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-    <!-- Left/Main: Active Question Card -->
-    <div class="lg:col-span-8 flex flex-col gap-4">
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <section id="screenQuiz" class="hidden space-y-5">
       <!-- Progress Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex items-center justify-between gap-4 shadow-sm">
-        <div class="flex-1">
-          <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
-            <span id="progressLabel">Soal 1 dari 45</span>
-            <span id="answeredCountLabel">Terjawab: 0 / 45</span>
-          </div>
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div id="progressBar" class="h-full bg-gradient-to-r from-blue-600 to-teal-500 transition-all duration-300" style="width: 2%;"></div>
-          </div>
+      <div class="bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-sm">
+          <span id="quizModePill" class="px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-800 font-semibold text-xs">Mode Latihan</span>
+          <span id="quizProgressText" class="font-semibold text-slate-700">Soal 1 dari 25</span>
         </div>
+        <div class="flex-1 min-w-[140px] max-w-md h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="h-full bg-cyan-600 rounded-full transition-all duration-300" style="width: 4%"></div>
+        </div>
+        <div id="quizAnsweredText" class="text-xs font-semibold text-slate-500">0 terjawab</div>
       </div>
 
-      <!-- Question Card -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span id="activeQNum" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Soal #1</span>
-            <span id="activeQCat" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold">Pecahan &amp; Desimal</span>
-            <span id="activeQLvl" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Mudah</span>
-          </div>
-          <button id="btnFlagDoubt" type="button" class="px-3 py-1 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition">
-            Tandai Ragu-ragu
-          </button>
-        </div>
-
-        <!-- Question Stem -->
-        <div id="activeQStem" class="text-base sm:text-[17px] font-medium text-slate-900 leading-relaxed"></div>
-
-        <!-- Diagram Container (Shown when question has SVG) -->
-        <div id="activeQFig" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-center"></div>
-
-        <!-- Options Grid -->
-        <div id="activeQOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-
-        <!-- Instant Feedback & Explanation (Mode Latihan) -->
-        <div id="latihanFeedback" class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold"></div>
-        <div id="latihanExplanation" class="hidden rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
-
-        <!-- Bottom Prev / Next Bar -->
-        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-          <button id="btnPrevQ" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
-            &larr; Sebelumnya
-          </button>
-          <button id="btnShowExpLatihan" type="button" class="hidden px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs sm:text-sm font-semibold transition">
-            Lihat Pembahasan
-          </button>
-          <button id="btnNextQ" type="button" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-            Berikutnya &rarr;
-          </button>
-        </div>
-      </div>
-
-      <!-- Optional Scratchpad (Coret-coretan) -->
-      <div id="scratchpadCard" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-800">Papan Coret-Coretan Hitungan</span>
+      <!-- Scratchpad Panel (Collapsible) -->
+      <div id="scratchPanel" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+        <div class="flex items-center justify-between mb-2">
+          <div class="text-sm font-bold text-slate-800">Papan Coretan Hitung</div>
           <div class="flex items-center gap-2">
             <button id="btnClearScratch" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Bersihkan</button>
             <button id="btnCloseScratch" type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700">Tutup</button>
           </div>
         </div>
-        <div class="w-full h-44 bg-amber-50/40 rounded-xl border border-dashed border-slate-300 overflow-hidden">
-          <canvas id="scratchCanvas" class="w-full h-full block cursor-crosshair"></canvas>
-        </div>
-      </div>
-    </div>
-
-    <!-- Right Sidebar: Question Navigator Grid -->
-    <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-bold text-slate-900">Navigasi Nomor Soal</h3>
-        <button id="btnBackMenu" type="button" class="text-xs font-semibold text-slate-500 hover:text-blue-600">Ganti Paket</button>
+        <canvas id="scratchCanvas" class="scratch-canvas w-full h-48 rounded-xl border border-slate-200"></canvas>
       </div>
 
-      <div id="navGrid" class="grid grid-cols-6 sm:grid-cols-9 lg:grid-cols-5 gap-1.5"></div>
-
-      <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600 font-medium">
-        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-blue-600 inline-block"></span> Terjawab</div>
-        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu</div>
-        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Benar (Latihan)</div>
-        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Belum dijawab</div>
-      </div>
-    </aside>
-  </section>
-
-  <!-- VIEW 3: RESULTS & REVIEW SCREEN -->
-  <section id="viewResult" class="hidden max-w-5xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
-    <!-- Score Summary Card -->
-    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-6">
-        <div class="space-y-1">
-          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Simulasi Selesai</span>
-          <h2 id="resGreeting" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Hebat! Ini Hasil Belajarmu</h2>
-          <p id="resTimeTaken" class="text-xs sm:text-sm text-slate-500">Waktu pengerjaan: 0 menit 0 detik</p>
-        </div>
-        <div class="flex items-center gap-4">
-          <div class="text-center bg-gradient-to-br from-blue-600 to-teal-600 text-white rounded-2xl px-6 py-4 shadow-md">
-            <div class="text-[11px] uppercase tracking-wider font-semibold text-blue-100">Nilai Akhir</div>
-            <div id="resScoreBig" class="text-4xl font-extrabold tabular-nums">100</div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Card -->
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="qBadgeNum" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Soal #1</span>
+              <span id="qBadgePkg" class="px-2.5 py-1 rounded-lg bg-cyan-50 text-cyan-800 text-xs font-semibold">Paket A • Pilihan Ganda</span>
+              <span id="qBadgeLevel" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold">Mudah</span>
+            </div>
+            <span id="qBadgeCat" class="text-xs font-medium text-slate-500">Indikator #1 • Konversi Satuan Dasar</span>
           </div>
-          <div class="space-y-1 text-xs font-semibold">
-            <div class="text-emerald-700">Benar: <span id="resCorrect" class="font-bold">0</span></div>
-            <div class="text-rose-600">Salah: <span id="resWrong" class="font-bold">0</span></div>
-            <div class="text-slate-500">Kosong: <span id="resBlank" class="font-bold">0</span></div>
+
+          <div id="qText" class="text-slate-900 text-base sm:text-lg leading-relaxed font-medium"></div>
+
+          <!-- Optional SVG Figure -->
+          <div id="qFigure" class="hidden flex justify-center py-2"></div>
+
+          <!-- Options Container (PG) -->
+          <div id="qOptionsPG" class="hidden space-y-2.5"></div>
+
+          <!-- Input Container (Isian) -->
+          <div id="qOptionsInput" class="hidden space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="inputShortAnswer" type="text" autocomplete="off" placeholder="Ketik jawaban angka / waktu di sini..."
+                class="flex-1 min-w-[200px] rounded-xl border-2 border-slate-300 px-4 py-3 text-base font-semibold focus:outline-none focus:border-cyan-600" />
+              <span id="inputUnitLabel" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold text-sm"></span>
+              <button id="btnCheckShort" type="button" class="px-4 py-3 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white font-semibold text-sm transition">
+                Cek Jawaban
+              </button>
+            </div>
+            <p class="text-xs text-slate-500">Tips: Gunakan koma (,) atau titik (.) untuk desimal. Untuk waktu gunakan format jam.menit (contoh: 08.45).</p>
+          </div>
+
+          <!-- Practice Feedback Box -->
+          <div id="qFeedback" class="hidden rounded-xl p-4 border text-sm leading-relaxed"></div>
+
+          <!-- Navigation Footer -->
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+            <button id="btnPrev" type="button" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40">
+              &larr; Sebelumnya
+            </button>
+            <button id="btnFlag" type="button" class="px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm transition">
+              Tandai Ragu-ragu
+            </button>
+            <button id="btnNext" type="button" class="px-4 py-2 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white font-semibold text-sm transition">
+              Selanjutnya &rarr;
+            </button>
           </div>
         </div>
+
+        <!-- Navigator Sidebar -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-800 text-sm">Navigasi Nomor Soal</h3>
+            <span id="navSummary" class="text-xs text-slate-500">0/25</span>
+          </div>
+          <div id="navGrid" class="grid grid-cols-5 gap-2"></div>
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-cyan-600 inline-block"></span> Terjawab</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Benar (Latihan)</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Salah (Latihan)</div>
+          </div>
+        </aside>
       </div>
+    </section>
 
-      <!-- Topic Breakdown Bars -->
-      <div id="resBreakdown" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-slate-100"></div>
+    <!-- ==================== RESULT SCREEN ==================== -->
+    <section id="screenResult" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-cyan-50 text-cyan-800 text-xs font-bold uppercase tracking-wide">Hasil Uji Coba ASAS</span>
+            <h2 id="resTitle" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Kerja Bagus!</h2>
+            <p id="resSubtitle" class="text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-24 h-24 rounded-2xl bg-cyan-700 text-white flex flex-col items-center justify-center shadow-sm shrink-0">
+              <span class="text-xs font-medium text-cyan-100">Nilai</span>
+              <span id="resScore" class="text-3xl font-extrabold tabular-nums">0</span>
+            </div>
+            <div class="space-y-1 text-sm">
+              <div class="text-emerald-700 font-semibold">Benar: <span id="resCorrect">0</span></div>
+              <div class="text-rose-700 font-semibold">Salah: <span id="resWrong">0</span></div>
+              <div class="text-slate-500 font-semibold">Kosong: <span id="resBlank">0</span></div>
+              <div class="text-slate-600 text-xs pt-0.5">Waktu: <span id="resDuration">00:00</span></div>
+            </div>
+          </div>
+        </div>
 
-      <div class="mt-6 flex flex-wrap gap-3">
-        <button id="btnRetrySame" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-          Ulangi Paket Ini
-        </button>
-        <button id="btnBackToStart" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition">
-          Pilih Paket Lain
-        </button>
-      </div>
-    </div>
+        <!-- Per-category mastery -->
+        <div class="mt-6 pt-6 border-t border-slate-100">
+          <h3 class="text-sm font-bold text-slate-800 mb-3">Rekap Penguasaan per Kelompok Indikator Kisi-Kisi</h3>
+          <div id="resCategoryBars" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
 
-    <!-- Review Answers List -->
-    <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-base font-bold text-slate-900">Review Jawaban &amp; Pembahasan Rinci</h3>
-        <div class="flex gap-1.5">
-          <button type="button" data-rfilter="all" class="rfilter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white">Semua</button>
-          <button type="button" data-rfilter="wrong" class="rfilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-rose-700 hover:bg-rose-50">Hanya Salah/Kosong</button>
-          <button type="button" data-rfilter="correct" class="rfilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-emerald-700 hover:bg-emerald-50">Hanya Benar</button>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button id="btnRetry" type="button" class="px-5 py-2.5 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white font-semibold text-sm transition">
+            Ulangi Paket Ini
+          </button>
+          <button id="btnBackMenu" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            Kembali ke Menu Utama
+          </button>
         </div>
       </div>
-      <div id="reviewList" class="space-y-3"></div>
-    </div>
-  </section>
 
-  <!-- In-Page Confirmation Modal -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 space-y-4">
-      <h3 class="text-base font-bold text-slate-900">Akhiri Simulasi Sekarang?</h3>
-      <p id="confirmModalText" class="text-sm text-slate-600">Apakah kamu yakin ingin menyelesaikan dan melihat nilai akhirmu?</p>
-      <div class="flex justify-end gap-2">
-        <button id="btnCancelFinish" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Lanjut Mengerjakan</button>
-        <button id="btnConfirmFinish" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white">Ya, Lihat Nilai!</button>
+      <!-- Review List -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-bold text-slate-900 text-base">Pembahasan Lengkap</h3>
+          <div class="flex items-center gap-2" id="reviewFilterGroup">
+            <button type="button" data-filter="all" class="rev-filter-btn px-3 py-1.5 rounded-lg bg-cyan-700 text-white text-xs font-semibold">Semua</button>
+            <button type="button" data-filter="wrong" class="rev-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Salah / Kosong</button>
+            <button type="button" data-filter="correct" class="rev-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Benar</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FINISH CONFIRM MODAL ==================== -->
+  <div id="finishModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Akhiri Uji Coba Sekarang?</h3>
+      <p id="modalSummaryText" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="btnCancelFinish" type="button" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold">
+          Lanjut Mengerjakan
+        </button>
+        <button id="btnConfirmFinish" type="button" class="px-4 py-2 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-sm font-semibold">
+          Ya, Lihat Nilai
+        </button>
       </div>
     </div>
   </div>
 
   <script>
-    (function () {
-      const ALL_QUESTIONS = [{"id": 1, "cat": "pecahan", "level": "Mudah", "hasFig": true, "stem": "Perhatikan dua gambar batang pecahan di bawah ini! Jumlah bagian yang diarsir dari kedua gambar tersebut adalah &hellip;", "opts": ["<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">16</span></span>", "<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span>", "<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>", "<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">8</span></span>"], "ans": 1, "exp": "<strong>Langkah:</strong> Batang pertama menunjukkan <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span> dan batang kedua <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">8</span></span>. Karena penyebut sudah sama, jumlahkan pembilangnya: <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span> + <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">8</span></span> = <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span>.", "svg": "<svg viewBox=\"0 0 380 56\" class=\"w-full max-w-md h-auto mx-auto\">\n      <rect x=\"8\" y=\"10\" width=\"60\" height=\"36\" fill=\"#dbeafe\"/>\n      <g stroke=\"#1e3a8a\" stroke-width=\"1.8\" fill=\"none\">\n        <rect x=\"8\" y=\"10\" width=\"20\" height=\"36\"/><rect x=\"28\" y=\"10\" width=\"20\" height=\"36\"/><rect x=\"48\" y=\"10\" width=\"20\" height=\"36\"/><rect x=\"68\" y=\"10\" width=\"20\" height=\"36\"/>\n        <rect x=\"88\" y=\"10\" width=\"20\" height=\"36\"/><rect x=\"108\" y=\"10\" width=\"20\" height=\"36\"/><rect x=\"128\" y=\"10\" width=\"20\" height=\"36\"/><rect x=\"148\" y=\"10\" width=\"20\" height=\"36\"/>\n      </g>\n      <text x=\"190\" y=\"35\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e3a8a\">+</text>\n      <rect x=\"212\" y=\"10\" width=\"40\" height=\"36\" fill=\"#ccfbf1\"/>\n      <g stroke=\"#0f766e\" stroke-width=\"1.8\" fill=\"none\">\n        <rect x=\"212\" y=\"10\" width=\"20\" height=\"36\"/><rect x=\"232\" y=\"10\" width=\"20\" height=\"36\"/><rect x=\"252\" y=\"10\" width=\"20\" height=\"36\"/><rect x=\"272\" y=\"10\" width=\"20\" height=\"36\"/>\n        <rect x=\"292\" y=\"10\" width=\"20\" height=\"36\"/><rect x=\"312\" y=\"10\" width=\"20\" height=\"36\"/><rect x=\"332\" y=\"10\" width=\"20\" height=\"36\"/><rect x=\"352\" y=\"10\" width=\"20\" height=\"36\"/>\n      </g>\n    </svg>"}, {"id": 2, "cat": "pecahan", "level": "Mudah", "hasFig": false, "stem": "Hasil dari perkalian pecahan <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> &times; <span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">4</span></span> adalah &hellip;", "opts": ["1<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>", "1<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>", "2<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>", "1<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span>"], "ans": 0, "exp": "<strong>Langkah:</strong> Kalikan pembilang dengan pembilang dan penyebut dengan penyebut: <span class=\"frac\"><span class=\"num\">2 &times; 9</span><span class=\"den\">3 &times; 4</span></span> = <span class=\"frac\"><span class=\"num\">18</span><span class=\"den\">12</span></span> = <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> = 1<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>."}, {"id": 3, "cat": "pecahan", "level": "Mudah", "hasFig": false, "stem": "Hasil dari pembagian pecahan <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> : <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span> adalah &hellip;", "opts": ["2", "4", "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>", "1"], "ans": 0, "exp": "<strong>Konsep Pembagian Pecahan:</strong> Ubah tanda bagi menjadi kali dan balik pecahan kedua: <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> &times; <span class=\"frac\"><span class=\"num\">8</span><span class=\"den\">3</span></span> = <span class=\"frac\"><span class=\"num\">24</span><span class=\"den\">12</span></span> = 2."}, {"id": 4, "cat": "pecahan", "level": "Mudah", "hasFig": false, "stem": "Bentuk desimal dari pecahan <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span> adalah &hellip;", "opts": ["0,75", "0,35", "0,5", "0,6"], "ans": 3, "exp": "<strong>Langkah:</strong> Ubah penyebut menjadi 10: <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span> = <span class=\"frac\"><span class=\"num\">3 &times; 2</span><span class=\"den\">5 &times; 2</span></span> = <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">10</span></span> = 0,6."}, {"id": 5, "cat": "pecahan", "level": "Mudah", "hasFig": false, "stem": "Urutan bilangan 0,4; 25%; dan <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> dari yang <strong>terkecil</strong> ke terbesar adalah &hellip;", "opts": ["0,4;  25%;  <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>", "25%;  0,4;  <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>", "25%;  <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>;  0,4", "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>;  0,4;  25%"], "ans": 1, "exp": "<strong>Langkah:</strong> Ubah semua ke desimal: 0,4 = 0,40; &nbsp;  25% = 0,25; &nbsp;  <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> = 0,50. Urutan dari terkecil: 25%;  0,4;  <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>."}, {"id": 6, "cat": "pecahan", "level": "Sedang", "hasFig": false, "stem": "Hasil dari 2<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> + 1<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> - <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> adalah &hellip;", "opts": ["3<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">12</span></span>", "3<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">12</span></span>", "4<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">12</span></span>", "3<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span>"], "ans": 0, "exp": "<strong>Langkah:</strong> Samakan penyebut ke KPK(4, 3, 2) = 12: 2<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">12</span></span> + 1<span class=\"frac\"><span class=\"num\">8</span><span class=\"den\">12</span></span> - <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">12</span></span> = (2 + 1) + <span class=\"frac\"><span class=\"num\">3 + 8 - 6</span><span class=\"den\">12</span></span> = 3<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">12</span></span>."}, {"id": 7, "cat": "pecahan", "level": "Sedang", "hasFig": false, "stem": "Siti memiliki pita sepanjang 3<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> meter. Pita tersebut dipotong-potong sama panjang dengan ukuran setiap potongan <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> meter. Banyak potongan pita yang diperoleh Siti adalah &hellip;", "opts": ["15 potong", "16 potong", "12 potong", "14 potong"], "ans": 3, "exp": "<strong>Langkah:</strong> Banyak potongan = 3<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> : <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> = <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">2</span></span> &times; <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">1</span></span> = <span class=\"frac\"><span class=\"num\">28</span><span class=\"den\">2</span></span> = 14 potong."}, {"id": 8, "cat": "pecahan", "level": "Sedang", "hasFig": false, "stem": "Bentuk desimal dari pecahan <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">8</span></span> adalah &hellip;", "opts": ["0,925", "0,78", "0,825", "0,875"], "ans": 3, "exp": "<strong>Langkah:</strong> Kalikan pembilang dan penyebut dengan 125 agar penyebut menjadi 1.000: <span class=\"frac\"><span class=\"num\">7 &times; 125</span><span class=\"den\">8 &times; 125</span></span> = <span class=\"frac\"><span class=\"num\">875</span><span class=\"den\">1.000</span></span> = 0,875."}, {"id": 9, "cat": "pecahan", "level": "Sedang", "hasFig": false, "stem": "Hasil dari operasi desimal 4,25 + 1,8 - 2,35 adalah &hellip;", "opts": ["3,5", "3,7", "3,9", "4,1"], "ans": 1, "exp": "<strong>Langkah:</strong> Sejajarkan tanda koma: 4,25 + 1,80 = 6,05. Lalu 6,05 - 2,35 = 3,70 = 3,7."}, {"id": 10, "cat": "pecahan", "level": "Sedang", "hasFig": false, "stem": "Urutan bilangan <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>; 0,65; 80%; dan <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">10</span></span> dari yang <strong>terbesar</strong> ke terkecil adalah &hellip;", "opts": ["80%;  <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">10</span></span>;  <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>;  0,65", "<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>;  80%;  <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">10</span></span>;  0,65", "0,65;  <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">10</span></span>;  <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>;  80%", "80%;  <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>;  <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">10</span></span>;  0,65"], "ans": 3, "exp": "<strong>Langkah:</strong> Ubah semua ke persen: <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> = 75%; &nbsp;  0,65 = 65%; &nbsp;  80% = 80%; &nbsp;  <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">10</span></span> = 70%. Urutan dari terbesar: 80%;  <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>;  <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">10</span></span>;  0,65."}, {"id": 11, "cat": "pecahan", "level": "Susah", "hasFig": false, "stem": "Hasil dari (2<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> &times; <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span>) : 0,4 adalah &hellip;", "opts": ["5", "8", "2", "4"], "ans": 0, "exp": "<strong>Langkah 1:</strong> Hitung dalam kurung: 2<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> &times; <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span> = <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">2</span></span> &times; <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span> = 2.<br>\n<strong>Langkah 2:</strong> Bagi dengan 0,4 = <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">10</span></span> = <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span>: 2 : <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span> = 2 &times; <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">2</span></span> = 5."}, {"id": 12, "cat": "pecahan", "level": "Susah", "hasFig": false, "stem": "Ibu membeli 4,5 kg gula pasir untuk dibungkus ke dalam kantong-kantong kecil. Jika setiap kantong berisi <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span> kg gula, banyak kantong yang dibutuhkan Ibu adalah &hellip;", "opts": ["16 kantong", "10 kantong", "12 kantong", "15 kantong"], "ans": 2, "exp": "<strong>Langkah:</strong> Ubah 4,5 = <span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">2</span></span>. Banyak kantong = <span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">2</span></span> : <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span> = <span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">2</span></span> &times; <span class=\"frac\"><span class=\"num\">8</span><span class=\"den\">3</span></span> = <span class=\"frac\"><span class=\"num\">72</span><span class=\"den\">6</span></span> = 12 kantong."}, {"id": 13, "cat": "pecahan", "level": "Susah", "hasFig": false, "stem": "Sebuah tangki berisi air sebanyak <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> dari kapasitas penuhnya. Sebanyak <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span> dari air yang ada di dalam tangki digunakan untuk menyiram tanaman. Sisa air di dalam tangki sekarang adalah &hellip; bagian dari kapasitas penuh.", "opts": ["<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">10</span></span>", "<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">20</span></span>", "<span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">20</span></span>", "<span class=\"frac\"><span class=\"num\">11</span><span class=\"den\">20</span></span>"], "ans": 2, "exp": "<strong>Langkah:</strong> Karena <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span> dari air yang ada terpakai, maka yang tersisa adalah 1 - <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span> = <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span> dari isi awal (<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>).<br>\nSisa air = <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span> &times; <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> = <span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">20</span></span> bagian tangki."}, {"id": 14, "cat": "pecahan", "level": "Susah", "hasFig": false, "stem": "Urutan bilangan <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span>; 65%; 0,6; dan <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> dari yang <strong>terkecil</strong> ke terbesar adalah &hellip;", "opts": ["0,6;  65%;  <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span>;  <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>", "<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span>;  0,6;  65%;  <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>", "0,6;  <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span>;  <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>;  65%", "0,6;  <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span>;  65%;  <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>"], "ans": 3, "exp": "<strong>Langkah:</strong> Ubah ke desimal tiga angka: <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span> = 0,625; &nbsp;  65% = 0,650; &nbsp;  0,6 = 0,600; &nbsp;  <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> &approx; 0,667. Urutan dari terkecil: 0,6;  <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span>;  65%;  <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>."}, {"id": 15, "cat": "pecahan", "level": "Susah", "hasFig": false, "stem": "Hasil dari 1,25 &times; 3<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">5</span></span> - 1,5 : <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> adalah &hellip;", "opts": ["3", "4", "1", "2"], "ans": 3, "exp": "<strong>Langkah 1:</strong> 1,25 &times; 3<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">5</span></span> = <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">4</span></span> &times; <span class=\"frac\"><span class=\"num\">16</span><span class=\"den\">5</span></span> = 4.<br>\n<strong>Langkah 2:</strong> 1,5 : <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> = <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> &times; <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">3</span></span> = 2. Jadi 4 - 2 = 2."}, {"id": 16, "cat": "rasio", "level": "Mudah", "hasFig": true, "stem": "Perhatikan gambar kumpulan lingkaran biru (Apel) dan persegi hijau (Jeruk) berikut! Rasio paling sederhana antara banyak Apel terhadap banyak Jeruk adalah &hellip;", "opts": ["6 : 9", "2 : 3", "3 : 2", "3 : 4"], "ans": 1, "exp": "<strong>Langkah:</strong> Banyak Apel = 6 dan Jeruk = 9. Bagi keduanya dengan FPB(6, 9) = 3: 6 : 9 = 2 : 3.", "svg": "<svg viewBox=\"0 0 360 92\" class=\"w-full max-w-md h-auto mx-auto\">\n      <text x=\"64\" y=\"30\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"#1e3a8a\">Apel:</text>\n      <g fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2\">\n        <circle cx=\"88\" cy=\"25\" r=\"11\"/><circle cx=\"118\" cy=\"25\" r=\"11\"/><circle cx=\"148\" cy=\"25\" r=\"11\"/>\n        <circle cx=\"178\" cy=\"25\" r=\"11\"/><circle cx=\"208\" cy=\"25\" r=\"11\"/><circle cx=\"238\" cy=\"25\" r=\"11\"/>\n      </g>\n      <text x=\"64\" y=\"70\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">Jeruk:</text>\n      <g fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\">\n        <rect x=\"77\" y=\"54\" width=\"22\" height=\"22\" rx=\"2\"/><rect x=\"107\" y=\"54\" width=\"22\" height=\"22\" rx=\"2\"/><rect x=\"137\" y=\"54\" width=\"22\" height=\"22\" rx=\"2\"/>\n        <rect x=\"167\" y=\"54\" width=\"22\" height=\"22\" rx=\"2\"/><rect x=\"197\" y=\"54\" width=\"22\" height=\"22\" rx=\"2\"/><rect x=\"227\" y=\"54\" width=\"22\" height=\"22\" rx=\"2\"/>\n        <rect x=\"257\" y=\"54\" width=\"22\" height=\"22\" rx=\"2\"/><rect x=\"287\" y=\"54\" width=\"22\" height=\"22\" rx=\"2\"/><rect x=\"317\" y=\"54\" width=\"22\" height=\"22\" rx=\"2\"/>\n      </g>\n    </svg>"}, {"id": 17, "cat": "rasio", "level": "Mudah", "hasFig": false, "stem": "Bentuk paling sederhana dari rasio 24 : 36 adalah &hellip;", "opts": ["1 : 2", "2 : 3", "3 : 4", "4 : 6"], "ans": 1, "exp": "<strong>Langkah:</strong> Bagi kedua bilangan dengan FPB(24, 36) = 12: 24 : 36 = 2 : 3."}, {"id": 18, "cat": "rasio", "level": "Mudah", "hasFig": false, "stem": "Diketahui rasio senilai 3 : 5 = 12 : x. Nilai x yang tepat adalah &hellip;", "opts": ["18", "20", "25", "15"], "ans": 1, "exp": "<strong>Langkah:</strong> Karena 3 menjadi 12 dikali 4, maka x = 5 &times; 4 = 20."}, {"id": 19, "cat": "rasio", "level": "Mudah", "hasFig": false, "stem": "Harga 4 buah buku tulis adalah Rp24.000,00. Rasio satuan (harga per 1 buku tulis) adalah &hellip;", "opts": ["Rp7.000,00", "Rp8.000,00", "Rp5.000,00", "Rp6.000,00"], "ans": 3, "exp": "<strong>Langkah:</strong> Rasio satuan = Rp24.000,00 &divide; 4 = Rp6.000,00 per buku."}, {"id": 20, "cat": "rasio", "level": "Mudah", "hasFig": false, "stem": "Jarak dua kota pada peta berskala 1 : 200.000 adalah 5 cm. Jarak sebenarnya kedua kota tersebut adalah &hellip;", "opts": ["100 km", "1 km", "10 km", "20 km"], "ans": 2, "exp": "<strong>Langkah:</strong> Jarak sebenarnya = 5 cm &times; 200.000 = 1.000.000 cm = 10 km (dibagi 100.000)."}, {"id": 21, "cat": "rasio", "level": "Sedang", "hasFig": false, "stem": "Bentuk paling sederhana dari rasio 45 menit : 1,5 jam adalah &hellip;", "opts": ["1 : 2", "1 : 3", "2 : 3", "3 : 4"], "ans": 0, "exp": "<strong>Langkah:</strong> Samakan satuan ke menit: 1,5 jam = 90 menit. Maka 45 : 90 = 1 : 2."}, {"id": 22, "cat": "rasio", "level": "Sedang", "hasFig": false, "stem": "Toko A menjual 3 kg beras seharga Rp45.000,00, sedangkan Toko B menjual 5 kg beras jenis sama seharga Rp70.000,00. Berdasarkan rasio satuan, toko yang lebih murah beserta selisih harga per kilogramnya adalah &hellip;", "opts": ["Toko B, lebih murah Rp1.000,00/kg", "Toko B, lebih murah Rp2.000,00/kg", "Keduanya sama harganya", "Toko A, lebih murah Rp1.000,00/kg"], "ans": 0, "exp": "<strong>Langkah:</strong> Rasio satuan Toko A = Rp45.000 &divide; 3 = Rp15.000/kg; Toko B = Rp70.000 &divide; 5 = Rp14.000/kg. Jadi Toko B lebih murah Rp1.000,00/kg."}, {"id": 23, "cat": "rasio", "level": "Sedang", "hasFig": true, "stem": "Model pita di bawah menunjukkan rasio kelereng Budi dan Raka yaitu 3 : 5. Jika jumlah kelereng mereka berdua adalah 40 butir, banyak kelereng Raka adalah &hellip;", "opts": ["25 butir", "30 butir", "15 butir", "20 butir"], "ans": 0, "exp": "<strong>Langkah:</strong> Total kotak pada model pita = 3 + 5 = 8 kotak bernilai 40 butir, sehingga 1 kotak = 40 &divide; 8 = 5 butir. Kelereng Raka (5 kotak) = 5 &times; 5 = 25 butir.", "svg": "<svg viewBox=\"0 0 360 88\" class=\"w-full max-w-md h-auto mx-auto\">\n      <text x=\"54\" y=\"29\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"#1e3a8a\">Budi</text>\n      <g fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2\">\n        <rect x=\"64\" y=\"12\" width=\"34\" height=\"24\"/><rect x=\"98\" y=\"12\" width=\"34\" height=\"24\"/><rect x=\"132\" y=\"12\" width=\"34\" height=\"24\"/>\n      </g>\n      <text x=\"54\" y=\"65\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">Raka</text>\n      <g fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\">\n        <rect x=\"64\" y=\"48\" width=\"34\" height=\"24\"/><rect x=\"98\" y=\"48\" width=\"34\" height=\"24\"/><rect x=\"132\" y=\"48\" width=\"34\" height=\"24\"/>\n        <rect x=\"166\" y=\"48\" width=\"34\" height=\"24\"/><rect x=\"200\" y=\"48\" width=\"34\" height=\"24\"/>\n      </g>\n      <path d=\"M 244 12 L 252 12 L 252 72 L 244 72\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/>\n      <text x=\"260\" y=\"47\" font-size=\"13\" font-weight=\"700\" fill=\"#1e3a8a\">Total = 40 butir</text>\n    </svg>"}, {"id": 24, "cat": "rasio", "level": "Sedang", "hasFig": false, "stem": "Untuk membuat minuman manis, resep menggunakan rasio 2 gelas sirup terhadap 6 gelas air. Jika ingin membuat minuman dengan rasa yang sama menggunakan 5 gelas sirup, banyak air yang diperlukan adalah &hellip;", "opts": ["18 gelas", "10 gelas", "12 gelas", "15 gelas"], "ans": 3, "exp": "<strong>Langkah:</strong> Rasio sirup : air = 2 : 6 = 1 : 3 (setiap 1 gelas sirup butuh 3 gelas air). Untuk 5 gelas sirup butuh 5 &times; 3 = 15 gelas air."}, {"id": 25, "cat": "rasio", "level": "Sedang", "hasFig": false, "stem": "Jarak kota P dan kota Q sebenarnya adalah 30 km. Pada sebuah peta, jarak kedua kota tersebut digambar sepanjang 6 cm. Skala peta tersebut adalah &hellip;", "opts": ["1 : 50.000", "1 : 200.000", "1 : 500.000", "1 : 600.000"], "ans": 2, "exp": "<strong>Langkah:</strong> Ubah 30 km = 3.000.000 cm. Skala = 6 : 3.000.000 = 1 : 500.000."}, {"id": 26, "cat": "rasio", "level": "Susah", "hasFig": false, "stem": "Rasio uang tabungan Ani dan Budi adalah 4 : 7. Jika selisih uang tabungan mereka adalah Rp18.000,00, maka <strong>jumlah</strong> uang tabungan mereka berdua adalah &hellip;", "opts": ["Rp54.000,00", "Rp66.000,00", "Rp72.000,00", "Rp42.000,00"], "ans": 1, "exp": "<strong>Langkah:</strong> Selisih rasio = 7 - 4 = 3 bagian bernilai Rp18.000,00, sehingga 1 bagian = Rp6.000,00. Jumlah rasio = 4 + 7 = 11 bagian = 11 &times; Rp6.000,00 = Rp66.000,00."}, {"id": 27, "cat": "rasio", "level": "Susah", "hasFig": false, "stem": "Sebuah mobil menghabiskan 3 liter bensin untuk menempuh jarak 42 km. Dengan kecepatan dan kondisi jalan yang sama, banyak bensin yang dibutuhkan untuk menempuh jarak 112 km adalah &hellip;", "opts": ["8 liter", "9 liter", "6 liter", "7 liter"], "ans": 0, "exp": "<strong>Langkah 1 (Rasio Satuan):</strong> 1 liter bensin menempuh 42 &divide; 3 = 14 km.<br>\n<strong>Langkah 2:</strong> Untuk 112 km dibutuhkan 112 &divide; 14 = 8 liter."}, {"id": 28, "cat": "rasio", "level": "Susah", "hasFig": false, "stem": "Diketahui rasio A : B = 2 : 3 dan rasio B : C = 4 : 5. Perbandingan A : B : C yang paling sederhana adalah &hellip;", "opts": ["8 : 12 : 20", "2 : 4 : 5", "6 : 9 : 15", "8 : 12 : 15"], "ans": 3, "exp": "<strong>Langkah:</strong> Samakan nilai B ke KPK(3, 4) = 12: A : B = (2&times; 4) : (3&times; 4) = 8 : 12, dan B : C = (4&times; 3) : (5&times; 3) = 12 : 15. Jadi A : B : C = 8 : 12 : 15."}, {"id": 29, "cat": "rasio", "level": "Susah", "hasFig": true, "stem": "Perhatikan gambar denah taman berbentuk persegi panjang dengan skala 1 : 300 berikut! Luas taman yang sebenarnya adalah &hellip;", "opts": ["36 m&sup2;", "72 m&sup2;", "108 m&sup2;", "144 m&sup2;"], "ans": 2, "exp": "<strong>Langkah 1:</strong> Panjang asli = 4 &times; 300 = 1.200 cm = 12 m; lebar asli = 3 &times; 300 = 900 cm = 9 m.<br>\n<strong>Langkah 2:</strong> Luas taman sebenarnya = 12 &times; 9 = 108 m&sup2;.", "svg": "<svg viewBox=\"0 0 240 130\" class=\"w-full max-w-[230px] h-auto mx-auto\">\n      <rect x=\"35\" y=\"18\" width=\"140\" height=\"84\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2.2\"/>\n      <text x=\"105\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1e3a8a\">Skala 1 : 300</text>\n      <text x=\"105\" y=\"120\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">4 cm</text>\n      <text x=\"184\" y=\"65\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">3 cm</text>\n    </svg>"}, {"id": 30, "cat": "rasio", "level": "Susah", "hasFig": false, "stem": "Sebuah wadah berisi 24 liter campuran cat dan air dengan rasio cat : air = 5 : 3. Jika ke dalam wadah ditambahkan lagi 6 liter air, rasio cat : air yang baru menjadi &hellip;", "opts": ["5 : 4", "5 : 6", "3 : 2", "1 : 1"], "ans": 3, "exp": "<strong>Langkah 1:</strong> Awalnya: cat = <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span> &times; 24 = 15 L dan air = <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span> &times; 24 = 9 L.<br>\n<strong>Langkah 2:</strong> Setelah ditambah 6 L air, volume air menjadi 9 + 6 = 15 L. Rasio baru = 15 : 15 = 1 : 1."}, {"id": 31, "cat": "kubus", "level": "Mudah", "hasFig": true, "stem": "Perhatikan gambar kubus di bawah ini! Banyak <strong>sisi</strong>, <strong>rusuk</strong>, dan <strong>titik sudut</strong> pada kubus berturut-turut adalah &hellip;", "opts": ["8, 12, dan 6", "12, 6, dan 8", "6, 8, dan 12", "6, 12, dan 8"], "ans": 3, "exp": "<strong>Konsep:</strong> Kubus (maupun balok) selalu memiliki 6 sisi, 12 rusuk, dan 8 titik sudut.", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-full max-w-[170px] h-auto mx-auto\">\n      <polygon points=\"35,45 105,45 105,115 35,115\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <polygon points=\"105,45 135,20 135,90 105,115\" fill=\"#ccfbf1\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <polygon points=\"35,45 65,20 135,20 105,45\" fill=\"#eff6ff\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <line x1=\"35\" y1=\"115\" x2=\"65\" y2=\"90\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n      <line x1=\"65\" y1=\"90\" x2=\"135\" y2=\"90\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n      <line x1=\"65\" y1=\"90\" x2=\"65\" y2=\"20\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n    </svg>"}, {"id": 32, "cat": "kubus", "level": "Mudah", "hasFig": true, "stem": "Volume kubus dengan panjang rusuk 7 cm seperti pada gambar adalah &hellip;", "opts": ["512 cm&sup3;", "49 cm&sup3;", "294 cm&sup3;", "343 cm&sup3;"], "ans": 3, "exp": "<strong>Langkah:</strong> V = s &times; s &times; s = 7 &times; 7 &times; 7 = 343 cm&sup3;.", "svg": "<svg viewBox=\"0 0 180 152\" class=\"w-full max-w-[170px] h-auto mx-auto\">\n      <polygon points=\"35,40 105,40 105,110 35,110\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <polygon points=\"105,40 135,15 135,85 105,110\" fill=\"#ccfbf1\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <polygon points=\"35,40 65,15 135,15 105,40\" fill=\"#eff6ff\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <line x1=\"35\" y1=\"110\" x2=\"65\" y2=\"85\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n      <line x1=\"65\" y1=\"85\" x2=\"135\" y2=\"85\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n      <line x1=\"65\" y1=\"85\" x2=\"65\" y2=\"15\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n      <text x=\"70\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">7 cm</text>\n    </svg>"}, {"id": 33, "cat": "kubus", "level": "Mudah", "hasFig": true, "stem": "Volume balok berukuran 12 cm &times; 5 cm &times; 4 cm seperti gambar berikut adalah &hellip;", "opts": ["120 cm&sup3;", "180 cm&sup3;", "240 cm&sup3;", "256 cm&sup3;"], "ans": 2, "exp": "<strong>Langkah:</strong> V = p &times; l &times; t = 12 &times; 5 &times; 4 = 240 cm&sup3;.", "svg": "<svg viewBox=\"0 0 250 135\" class=\"w-full max-w-[230px] h-auto mx-auto\">\n      <polygon points=\"25,52 155,52 155,102 25,102\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <polygon points=\"155,52 190,24 190,74 155,102\" fill=\"#ccfbf1\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <polygon points=\"25,52 60,24 190,24 155,52\" fill=\"#eff6ff\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <line x1=\"25\" y1=\"102\" x2=\"60\" y2=\"74\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n      <line x1=\"60\" y1=\"74\" x2=\"190\" y2=\"74\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n      <line x1=\"60\" y1=\"74\" x2=\"60\" y2=\"24\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n      <text x=\"90\" y=\"122\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">12 cm</text>\n      <text x=\"180\" y=\"102\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\">5 cm</text>\n      <text x=\"198\" y=\"54\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\">4 cm</text>\n    </svg>"}, {"id": 34, "cat": "kubus", "level": "Mudah", "hasFig": true, "stem": "Bangun balok di bawah ini disusun rapat dari kubus-kubus satuan berukuran sama (3 kubus memanjang, 2 kubus melebar, dan 2 kubus meninggi). Banyak seluruh kubus satuan penyusunnya adalah &hellip;", "opts": ["10 kubus satuan", "12 kubus satuan", "16 kubus satuan", "7 kubus satuan"], "ans": 1, "exp": "<strong>Langkah:</strong> Banyak kubus satuan = 3  (panjang) &times; 2  (lebar) &times; 2  (tinggi) = 12 kubus satuan.", "svg": "<svg viewBox=\"0 0 210 140\" class=\"w-full max-w-[200px] h-auto mx-auto\">\n      <polygon points=\"28,50 124,50 124,114 28,114\" fill=\"#dbeafe\"/>\n      <polygon points=\"124,50 164,18 164,82 124,114\" fill=\"#ccfbf1\"/>\n      <polygon points=\"28,50 68,18 164,18 124,50\" fill=\"#eff6ff\"/>\n      <g stroke=\"#1e3a8a\" stroke-width=\"1.8\" fill=\"none\">\n        <rect x=\"28\" y=\"50\" width=\"96\" height=\"64\"/>\n        <line x1=\"60\" y1=\"50\" x2=\"60\" y2=\"114\"/><line x1=\"92\" y1=\"50\" x2=\"92\" y2=\"114\"/>\n        <line x1=\"28\" y1=\"82\" x2=\"124\" y2=\"82\"/>\n        <line x1=\"28\" y1=\"50\" x2=\"68\" y2=\"18\"/><line x1=\"60\" y1=\"50\" x2=\"100\" y2=\"18\"/><line x1=\"92\" y1=\"50\" x2=\"132\" y2=\"18\"/><line x1=\"124\" y1=\"50\" x2=\"164\" y2=\"18\"/>\n        <line x1=\"48\" y1=\"34\" x2=\"144\" y2=\"34\"/><line x1=\"68\" y1=\"18\" x2=\"164\" y2=\"18\"/>\n        <line x1=\"124\" y1=\"82\" x2=\"164\" y2=\"50\"/><line x1=\"124\" y1=\"114\" x2=\"164\" y2=\"82\"/>\n        <line x1=\"144\" y1=\"34\" x2=\"144\" y2=\"98\"/><line x1=\"164\" y1=\"18\" x2=\"164\" y2=\"82\"/>\n      </g>\n    </svg>"}, {"id": 35, "cat": "kubus", "level": "Mudah", "hasFig": true, "stem": "Perhatikan peta koordinat berpetak di bawah ini! Lokasi titik <strong>Sekolah (S)</strong> berada pada koordinat &hellip;", "opts": ["(4, 4)", "(3, 3)", "(3, 4)", "(4, 3)"], "ans": 3, "exp": "<strong>Konsep:</strong> Koordinat ditulis (x, y), yakni baca sumbu mendatar (x) lebih dulu baru sumbu tegak (y). Titik S sejajar dengan x = 4 dan y = 3, jadi (4, 3).", "svg": "<svg viewBox=\"0 0 250 190\" class=\"w-full max-w-[240px] h-auto mx-auto\">\n      <g stroke=\"#cbd5e1\" stroke-width=\"1\">\n        <line x1=\"35\" y1=\"25\" x2=\"35\" y2=\"155\"/><line x1=\"65\" y1=\"25\" x2=\"65\" y2=\"155\"/><line x1=\"95\" y1=\"25\" x2=\"95\" y2=\"155\"/>\n        <line x1=\"125\" y1=\"25\" x2=\"125\" y2=\"155\"/><line x1=\"155\" y1=\"25\" x2=\"155\" y2=\"155\"/><line x1=\"185\" y1=\"25\" x2=\"185\" y2=\"155\"/><line x1=\"215\" y1=\"25\" x2=\"215\" y2=\"155\"/>\n        <line x1=\"35\" y1=\"25\" x2=\"215\" y2=\"25\"/><line x1=\"35\" y1=\"51\" x2=\"215\" y2=\"51\"/><line x1=\"35\" y1=\"77\" x2=\"215\" y2=\"77\"/>\n        <line x1=\"35\" y1=\"103\" x2=\"215\" y2=\"103\"/><line x1=\"35\" y1=\"129\" x2=\"215\" y2=\"129\"/><line x1=\"35\" y1=\"155\" x2=\"215\" y2=\"155\"/>\n      </g>\n      <line x1=\"35\" y1=\"155\" x2=\"228\" y2=\"155\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <line x1=\"35\" y1=\"155\" x2=\"35\" y2=\"14\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <text x=\"234\" y=\"159\" font-size=\"12\" font-weight=\"700\" fill=\"#1e3a8a\">x</text>\n      <text x=\"32\" y=\"11\" font-size=\"12\" font-weight=\"700\" fill=\"#1e3a8a\">y</text>\n      <g font-size=\"10\" fill=\"#475569\" text-anchor=\"middle\">\n        <text x=\"27\" y=\"168\">0</text><text x=\"65\" y=\"170\">1</text><text x=\"95\" y=\"170\">2</text><text x=\"125\" y=\"170\">3</text>\n        <text x=\"155\" y=\"170\">4</text><text x=\"185\" y=\"170\">5</text><text x=\"215\" y=\"170\">6</text>\n      </g>\n      <g font-size=\"10\" fill=\"#475569\" text-anchor=\"end\">\n        <text x=\"28\" y=\"133\">1</text><text x=\"28\" y=\"107\">2</text><text x=\"28\" y=\"81\">3</text><text x=\"28\" y=\"55\">4</text><text x=\"28\" y=\"29\">5</text>\n      </g>\n      <circle cx=\"155\" cy=\"77\" r=\"5\" fill=\"#0f766e\"/>\n      <text x=\"163\" y=\"72\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">S (Sekolah)</text>\n    </svg>"}, {"id": 36, "cat": "kubus", "level": "Sedang", "hasFig": false, "stem": "Sebuah kerangka balok akan dibuat dari kawat dengan ukuran panjang 10 cm, lebar 6 cm, dan tinggi 4 cm. Panjang total kawat yang dibutuhkan untuk seluruh rusuknya adalah &hellip;", "opts": ["120 cm", "40 cm", "60 cm", "80 cm"], "ans": 3, "exp": "<strong>Konsep:</strong> Balok memiliki 4 rusuk panjang, 4 lebar, dan 4 tinggi: K = 4(p + l + t) = 4(10 + 6 + 4) = 4(20) = 80 cm."}, {"id": 37, "cat": "kubus", "level": "Sedang", "hasFig": true, "stem": "Perhatikan gambar jaring-jaring kubus bernomor 1 sampai 6 berikut! Jika persegi bernomor <strong>2</strong> dijadikan <strong>alas</strong> kubus, maka persegi yang menjadi <strong>tutup</strong> (sisi atas) adalah nomor &hellip;", "opts": ["Nomor 3", "Nomor 4", "Nomor 5", "Nomor 6"], "ans": 1, "exp": "<strong>Visualisasi Lipatan:</strong> Saat nomor 2 menjadi alas, nomor 1 (kiri), 3 (kanan), 5 (belakang), dan 6 (depan) terlipat ke atas menjadi dinding tegak, sedangkan nomor 4 terlipat di paling atas tepat berhadapan dengan alas 2. Jadi tutupnya nomor 4.", "svg": "<svg viewBox=\"0 0 220 150\" class=\"w-full max-w-[200px] h-auto mx-auto\">\n      <g stroke=\"#1e3a8a\" stroke-width=\"2\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">\n        <rect x=\"26\" y=\"55\" width=\"40\" height=\"40\" fill=\"#dbeafe\"/><text x=\"46\" y=\"81\" stroke=\"none\" fill=\"#1e293b\">1</text>\n        <rect x=\"66\" y=\"55\" width=\"40\" height=\"40\" fill=\"#fef3c7\"/><text x=\"86\" y=\"81\" stroke=\"none\" fill=\"#b45309\">2</text>\n        <rect x=\"106\" y=\"55\" width=\"40\" height=\"40\" fill=\"#dbeafe\"/><text x=\"126\" y=\"81\" stroke=\"none\" fill=\"#1e293b\">3</text>\n        <rect x=\"146\" y=\"55\" width=\"40\" height=\"40\" fill=\"#dbeafe\"/><text x=\"166\" y=\"81\" stroke=\"none\" fill=\"#1e293b\">4</text>\n        <rect x=\"66\" y=\"15\" width=\"40\" height=\"40\" fill=\"#ccfbf1\"/><text x=\"86\" y=\"41\" stroke=\"none\" fill=\"#0f766e\">5</text>\n        <rect x=\"66\" y=\"95\" width=\"40\" height=\"40\" fill=\"#ccfbf1\"/><text x=\"86\" y=\"121\" stroke=\"none\" fill=\"#0f766e\">6</text>\n      </g>\n    </svg>"}, {"id": 38, "cat": "kubus", "level": "Sedang", "hasFig": false, "stem": "Sebuah balok memiliki volume 480 cm&sup3;, panjang 12 cm, dan lebar 8 cm. Tinggi balok tersebut adalah &hellip;", "opts": ["5 cm", "6 cm", "8 cm", "4 cm"], "ans": 0, "exp": "<strong>Langkah:</strong> t = <span class=\"frac\"><span class=\"num\">V</span><span class=\"den\">p &times; l</span></span> = <span class=\"frac\"><span class=\"num\">480</span><span class=\"den\">12 &times; 8</span></span> = <span class=\"frac\"><span class=\"num\">480</span><span class=\"den\">96</span></span> = 5 cm."}, {"id": 39, "cat": "kubus", "level": "Sedang", "hasFig": true, "stem": "Pada peta koordinat berikut, Edo berjalan menyusuri garis petak dari <strong>Rumah (R)</strong> di (1, 2) menuju <strong>Perpustakaan (P)</strong> di (5, 5). Jarak lintasan terpendek (ke kanan lalu ke atas) yang ditempuh Edo adalah &hellip;", "opts": ["7 satuan", "8 satuan", "5 satuan", "6 satuan"], "ans": 0, "exp": "<strong>Langkah:</strong> Dari x = 1 ke x = 5 menempuh 5 - 1 = 4 satuan ke kanan; dari y = 2 ke y = 5 menempuh 5 - 2 = 3 satuan ke atas. Total lintasan = 4 + 3 = 7 satuan.", "svg": "<svg viewBox=\"0 0 250 205\" class=\"w-full max-w-[240px] h-auto mx-auto\">\n      <g stroke=\"#cbd5e1\" stroke-width=\"1\">\n        <line x1=\"35\" y1=\"20\" x2=\"35\" y2=\"170\"/><line x1=\"65\" y1=\"20\" x2=\"65\" y2=\"170\"/><line x1=\"95\" y1=\"20\" x2=\"95\" y2=\"170\"/>\n        <line x1=\"125\" y1=\"20\" x2=\"125\" y2=\"170\"/><line x1=\"155\" y1=\"20\" x2=\"155\" y2=\"170\"/><line x1=\"185\" y1=\"20\" x2=\"185\" y2=\"170\"/><line x1=\"215\" y1=\"20\" x2=\"215\" y2=\"170\"/>\n        <line x1=\"35\" y1=\"20\" x2=\"215\" y2=\"20\"/><line x1=\"35\" y1=\"45\" x2=\"215\" y2=\"45\"/><line x1=\"35\" y1=\"70\" x2=\"215\" y2=\"70\"/>\n        <line x1=\"35\" y1=\"95\" x2=\"215\" y2=\"95\"/><line x1=\"35\" y1=\"120\" x2=\"215\" y2=\"120\"/><line x1=\"35\" y1=\"145\" x2=\"215\" y2=\"145\"/><line x1=\"35\" y1=\"170\" x2=\"215\" y2=\"170\"/>\n      </g>\n      <line x1=\"35\" y1=\"170\" x2=\"228\" y2=\"170\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <line x1=\"35\" y1=\"170\" x2=\"35\" y2=\"12\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <text x=\"234\" y=\"174\" font-size=\"12\" font-weight=\"700\" fill=\"#1e3a8a\">x</text>\n      <text x=\"32\" y=\"10\" font-size=\"12\" font-weight=\"700\" fill=\"#1e3a8a\">y</text>\n      <g font-size=\"10\" fill=\"#475569\" text-anchor=\"middle\">\n        <text x=\"65\" y=\"185\">1</text><text x=\"95\" y=\"185\">2</text><text x=\"125\" y=\"185\">3</text>\n        <text x=\"155\" y=\"185\">4</text><text x=\"185\" y=\"185\">5</text><text x=\"215\" y=\"185\">6</text>\n      </g>\n      <g font-size=\"10\" fill=\"#475569\" text-anchor=\"end\">\n        <text x=\"28\" y=\"149\">1</text><text x=\"28\" y=\"124\">2</text><text x=\"28\" y=\"99\">3</text>\n        <text x=\"28\" y=\"74\">4</text><text x=\"28\" y=\"49\">5</text><text x=\"28\" y=\"24\">6</text>\n      </g>\n      <polyline points=\"65,120 185,120 185,45\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/>\n      <circle cx=\"65\" cy=\"120\" r=\"5\" fill=\"#1e3a8a\"/><text x=\"50\" y=\"136\" font-size=\"12\" font-weight=\"700\" fill=\"#1e3a8a\">R</text>\n      <circle cx=\"185\" cy=\"45\" r=\"5\" fill=\"#0f766e\"/><text x=\"193\" y=\"42\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">P</text>\n    </svg>"}, {"id": 40, "cat": "kubus", "level": "Sedang", "hasFig": true, "stem": "Susunan bangun berikut dibentuk dari kubus-kubus satuan: lapisan bawah terdiri atas 3 &times; 2 kubus satuan, dan di atasnya diletakkan 2 kubus satuan di pojok kiri. Total kubus satuan penyusun bangun tersebut adalah &hellip;", "opts": ["9 kubus satuan", "6 kubus satuan", "7 kubus satuan", "8 kubus satuan"], "ans": 3, "exp": "<strong>Langkah:</strong> Lapisan bawah = 3 &times; 2 = 6 kubus satuan; lapisan atas = 2 kubus satuan. Total = 6 + 2 = 8 kubus satuan.", "svg": "<svg viewBox=\"0 0 210 140\" class=\"w-full max-w-[200px] h-auto mx-auto\">\n      <!-- Base layer 3x2x1 -->\n      <polygon points=\"28,86 124,86 124,118 28,118\" fill=\"#dbeafe\"/>\n      <polygon points=\"124,86 164,54 164,86 124,118\" fill=\"#ccfbf1\"/>\n      <polygon points=\"28,86 68,54 164,54 124,86\" fill=\"#eff6ff\"/>\n      <g stroke=\"#1e3a8a\" stroke-width=\"1.7\" fill=\"none\">\n        <rect x=\"28\" y=\"86\" width=\"96\" height=\"32\"/>\n        <line x1=\"60\" y1=\"86\" x2=\"60\" y2=\"118\"/><line x1=\"92\" y1=\"86\" x2=\"92\" y2=\"118\"/>\n        <line x1=\"92\" y1=\"86\" x2=\"132\" y2=\"54\"/><line x1=\"124\" y1=\"86\" x2=\"164\" y2=\"54\"/>\n        <line x1=\"124\" y1=\"118\" x2=\"164\" y2=\"86\"/><line x1=\"164\" y1=\"54\" x2=\"164\" y2=\"86\"/>\n        <line x1=\"144\" y1=\"70\" x2=\"144\" y2=\"102\"/><line x1=\"80\" y1=\"70\" x2=\"144\" y2=\"70\"/>\n        <line x1=\"100\" y1=\"54\" x2=\"164\" y2=\"54\"/>\n      </g>\n      <!-- Top 2 cubes at left -->\n      <polygon points=\"28,54 60,54 60,86 28,86\" fill=\"#fef3c7\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/>\n      <polygon points=\"60,54 100,22 100,54 60,86\" fill=\"#ccfbf1\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/>\n      <polygon points=\"28,54 68,22 100,22 60,54\" fill=\"#fef9c3\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/>\n      <line x1=\"48\" y1=\"38\" x2=\"80\" y2=\"38\" stroke=\"#1e3a8a\" stroke-width=\"1.6\"/>\n      <line x1=\"80\" y1=\"38\" x2=\"80\" y2=\"70\" stroke=\"#1e3a8a\" stroke-width=\"1.6\"/>\n    </svg>"}, {"id": 41, "cat": "kubus", "level": "Susah", "hasFig": false, "stem": "Sebuah kubus memiliki luas alas sebesar 64 cm&sup2;. Volume kubus tersebut adalah &hellip;", "opts": ["256 cm&sup3;", "384 cm&sup3;", "512 cm&sup3;", "729 cm&sup3;"], "ans": 2, "exp": "<strong>Langkah 1:</strong> Alas kubus berbentuk persegi dengan luas s&sup2; = 64 &rArr; s = &radic;64 = 8 cm.<br>\n<strong>Langkah 2:</strong> Volume kubus = 8 &times; 8 &times; 8 = 512 cm&sup3;."}, {"id": 42, "cat": "kubus", "level": "Susah", "hasFig": true, "stem": "Bangun ruang gabungan di bawah ini terdiri atas sebuah kubus bersisi 6 cm yang diletakkan di atas balok berukuran 10 cm &times; 6 cm &times; 4 cm. Volume total bangun gabungan tersebut adalah &hellip;", "opts": ["416 cm&sup3;", "456 cm&sup3;", "480 cm&sup3;", "360 cm&sup3;"], "ans": 1, "exp": "<strong>Langkah:</strong> V<sub>kubus</sub> = 6&sup3; = 216 cm&sup3; dan V<sub>balok</sub> = 10 &times; 6 &times; 4 = 240 cm&sup3;. Volume total = 216 + 240 = 456 cm&sup3;.", "svg": "<svg viewBox=\"0 0 250 175\" class=\"w-full max-w-[230px] h-auto mx-auto\">\n      <!-- Bottom cuboid 10x6x4 -->\n      <polygon points=\"36,104 166,104 166,144 36,144\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <polygon points=\"166,104 198,78 198,118 166,144\" fill=\"#ccfbf1\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <polygon points=\"36,104 68,78 198,78 166,104\" fill=\"#eff6ff\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <!-- Top cube 6x6x6 -->\n      <polygon points=\"36,38 102,38 102,104 36,104\" fill=\"#fef3c7\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <polygon points=\"102,38 134,12 134,78 102,104\" fill=\"#a7f3d0\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <polygon points=\"36,38 68,12 134,12 102,38\" fill=\"#fef9c3\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <text x=\"101\" y=\"164\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\">10 cm</text>\n      <text x=\"190\" y=\"144\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\">6 cm</text>\n      <text x=\"206\" y=\"102\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\">4 cm</text>\n      <text x=\"4\" y=\"75\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\">6 cm</text>\n    </svg>"}, {"id": 43, "cat": "kubus", "level": "Susah", "hasFig": false, "stem": "Sebuah akuarium berbentuk balok berukuran panjang 60 cm, lebar 40 cm, dan tinggi 50 cm. Jika akuarium diisi air sebanyak <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> dari volumenya, banyak air di dalam akuarium adalah &hellip; (1 liter = 1.000 cm&sup3;)", "opts": ["90 liter", "120 liter", "60 liter", "80 liter"], "ans": 0, "exp": "<strong>Langkah 1:</strong> Volume penuh = 60 &times; 40 &times; 50 = 120.000 cm&sup3; = 120 liter.<br>\n<strong>Langkah 2:</strong> Isi air = <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> &times; 120 liter = 90 liter."}, {"id": 44, "cat": "kubus", "level": "Susah", "hasFig": true, "stem": "Titik A(1,1), B(5,1), dan C(5,4) merupakan tiga titik sudut dari sebuah persegi panjang ABCD pada bidang koordinat. Koordinat titik D yang tepat adalah &hellip;", "opts": ["(2, 4)", "(4, 1)", "(1, 4)", "(1, 5)"], "ans": 2, "exp": "<strong>Langkah:</strong> Agar ABCD menjadi persegi panjang, titik D harus lurus vertikal di atas A (x = 1) dan lurus horizontal di kiri C (y = 4). Jadi koordinat D adalah (1, 4).", "svg": "<svg viewBox=\"0 0 250 190\" class=\"w-full max-w-[240px] h-auto mx-auto\">\n      <g stroke=\"#cbd5e1\" stroke-width=\"1\">\n        <line x1=\"35\" y1=\"25\" x2=\"35\" y2=\"155\"/><line x1=\"65\" y1=\"25\" x2=\"65\" y2=\"155\"/><line x1=\"95\" y1=\"25\" x2=\"95\" y2=\"155\"/>\n        <line x1=\"125\" y1=\"25\" x2=\"125\" y2=\"155\"/><line x1=\"155\" y1=\"25\" x2=\"155\" y2=\"155\"/><line x1=\"185\" y1=\"25\" x2=\"185\" y2=\"155\"/><line x1=\"215\" y1=\"25\" x2=\"215\" y2=\"155\"/>\n        <line x1=\"35\" y1=\"25\" x2=\"215\" y2=\"25\"/><line x1=\"35\" y1=\"51\" x2=\"215\" y2=\"51\"/><line x1=\"35\" y1=\"77\" x2=\"215\" y2=\"77\"/>\n        <line x1=\"35\" y1=\"103\" x2=\"215\" y2=\"103\"/><line x1=\"35\" y1=\"129\" x2=\"215\" y2=\"129\"/><line x1=\"35\" y1=\"155\" x2=\"215\" y2=\"155\"/>\n      </g>\n      <line x1=\"35\" y1=\"155\" x2=\"228\" y2=\"155\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <line x1=\"35\" y1=\"155\" x2=\"35\" y2=\"14\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n      <text x=\"234\" y=\"159\" font-size=\"12\" font-weight=\"700\" fill=\"#1e3a8a\">x</text>\n      <text x=\"32\" y=\"11\" font-size=\"12\" font-weight=\"700\" fill=\"#1e3a8a\">y</text>\n      <g font-size=\"10\" fill=\"#475569\" text-anchor=\"middle\">\n        <text x=\"65\" y=\"170\">1</text><text x=\"95\" y=\"170\">2</text><text x=\"125\" y=\"170\">3</text>\n        <text x=\"155\" y=\"170\">4</text><text x=\"185\" y=\"170\">5</text><text x=\"215\" y=\"170\">6</text>\n      </g>\n      <g font-size=\"10\" fill=\"#475569\" text-anchor=\"end\">\n        <text x=\"28\" y=\"133\">1</text><text x=\"28\" y=\"107\">2</text><text x=\"28\" y=\"81\">3</text><text x=\"28\" y=\"55\">4</text><text x=\"28\" y=\"29\">5</text>\n      </g>\n      <polyline points=\"65,129 185,129 185,51\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"2.4\"/>\n      <polyline points=\"185,51 65,51 65,129\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.2\" stroke-dasharray=\"5 4\"/>\n      <circle cx=\"65\" cy=\"129\" r=\"4.5\" fill=\"#1e3a8a\"/><text x=\"51\" y=\"144\" font-size=\"11\" font-weight=\"700\" fill=\"#1e3a8a\">A</text>\n      <circle cx=\"185\" cy=\"129\" r=\"4.5\" fill=\"#1e3a8a\"/><text x=\"191\" y=\"144\" font-size=\"11\" font-weight=\"700\" fill=\"#1e3a8a\">B</text>\n      <circle cx=\"185\" cy=\"51\" r=\"4.5\" fill=\"#1e3a8a\"/><text x=\"191\" y=\"47\" font-size=\"11\" font-weight=\"700\" fill=\"#1e3a8a\">C</text>\n      <circle cx=\"65\" cy=\"51\" r=\"4.5\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"2.2\"/><text x=\"41\" y=\"45\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">D(?)</text>\n    </svg>"}, {"id": 45, "cat": "kubus", "level": "Susah", "hasFig": false, "stem": "Sebuah kardus besar berbentuk balok berukuran 30 cm &times; 20 cm &times; 15 cm akan diisi penuh dengan kotak-kotak kecil berbentuk kubus bersisi 5 cm. Banyak kotak kubus kecil yang dapat masuk ke dalam kardus adalah &hellip;", "opts": ["48 kotak", "60 kotak", "72 kotak", "90 kotak"], "ans": 2, "exp": "<strong>Langkah:</strong> Hitung banyak kubus yang muat di tiap sisi: panjang 30 &divide; 5 = 6, lebar 20 &divide; 5 = 4, tinggi 15 &divide; 5 = 3. Total kotak = 6 &times; 4 &times; 3 = 72 kotak."}];
-      const CAT_NAMES = {
-        pecahan: 'Pecahan & Desimal',
-        rasio: 'Rasio & Skala',
-        kubus: 'Kubus & Balok'
-      };
-      const LETTERS = ['A', 'B', 'C', 'D'];
+    // ==================== SVG GENERATORS ====================
+    function svgPersegiSisi(label) {
+      return `
+        <svg viewBox="0 0 230 140" class="w-56 h-auto max-w-full" role="img" aria-label="Persegi dengan sisi ${label}">
+          <rect x="35" y="20" width="100" height="100" fill="#ecfeff" stroke="#0e7490" stroke-width="2.5" rx="2" />
+          <line x1="85" y1="113" x2="85" y2="127" stroke="#0e7490" stroke-width="2.5" />
+          <line x1="128" y1="70" x2="142" y2="70" stroke="#0e7490" stroke-width="2.5" />
+          <text x="150" y="75" font-size="16" font-weight="700" fill="#0f172a">${label}</text>
+        </svg>`;
+    }
 
-      const state = {
-        studentName: '',
-        simMode: 'latihan', // 'latihan' | 'ujian'
-        filterCat: 'all',
-        filterLvl: 'all',
-        durationMin: 45,
-        activeList: [],
-        curIdx: 0,
-        answers: {}, // { qId: optionIdx }
-        flags: new Set(),
-        timerId: null,
-        secondsLeft: 0,
-        startTimeMs: 0,
-        reviewFilter: 'all'
-      };
+    function svgPersegiLuas(label) {
+      return `
+        <svg viewBox="0 0 210 140" class="w-52 h-auto max-w-full" role="img" aria-label="Persegi dengan luas ${label}">
+          <rect x="45" y="18" width="110" height="104" fill="#ecfeff" stroke="#0e7490" stroke-width="2.5" rx="2" />
+          <line x1="100" y1="115" x2="100" y2="129" stroke="#0e7490" stroke-width="2.5" />
+          <line x1="148" y1="70" x2="162" y2="70" stroke="#0e7490" stroke-width="2.5" />
+          <text x="100" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">${label}</text>
+        </svg>`;
+    }
 
-      function getSelectedPool() {
-        return ALL_QUESTIONS.filter(q => {
-          const okCat = state.filterCat === 'all' || q.cat === state.filterCat;
-          const okLvl = state.filterLvl === 'all' || q.level === state.filterLvl;
-          return okCat && okLvl;
+    function svgBalok(p, l, t) {
+      return `
+        <svg viewBox="0 0 270 160" class="w-64 h-auto max-w-full" role="img" aria-label="Balok ${p} x ${l} x ${t}">
+          <polygon points="35,55 165,55 165,125 35,125" fill="#ecfeff" stroke="#0e7490" stroke-width="2.2" />
+          <polygon points="35,55 75,25 205,25 165,55" fill="#cffafe" stroke="#0e7490" stroke-width="2.2" />
+          <polygon points="165,55 205,25 205,95 165,125" fill="#a5f3fc" stroke="#0e7490" stroke-width="2.2" />
+          <line x1="35" y1="125" x2="75" y2="95" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4" />
+          <line x1="75" y1="95" x2="205" y2="95" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4" />
+          <line x1="75" y1="95" x2="75" y2="25" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4" />
+          <text x="100" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">${p}</text>
+          <text x="195" y="122" font-size="14" font-weight="700" fill="#0f172a">${l}</text>
+          <text x="213" y="65" font-size="14" font-weight="700" fill="#0f172a">${t}</text>
+        </svg>`;
+    }
+
+    const F = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+
+    // ==================== QUESTION BANK (50 SOAL) ====================
+    const QUESTIONS = [
+      // -------- PAKET A: PILIHAN GANDA (25 SOAL) --------
+      {
+        id: "A1", pkg: "A", type: "pg", ind: 1, cat: "Konversi Satuan Dasar", level: "Mudah",
+        text: "Panjang sebuah jalan desa adalah <strong>6.400 meter</strong>. Jika dinyatakan dalam satuan kilometer (km), panjang jalan tersebut adalah ...",
+        options: ["0,64 km", "6,4 km", "64 km", "640 km"], answer: 1,
+        explain: "6.400 m = 6.400 : 1.000 = <strong>6,4 km</strong>."
+      },
+      {
+        id: "A2", pkg: "A", type: "pg", ind: 2, cat: "Konversi Satuan Dasar", level: "Mudah",
+        text: "Berat muatan beras di gudang adalah <strong>4.500 kg</strong>. Berat beras tersebut sama dengan ... kuintal.",
+        options: ["4,5", "45", "450", "4.500"], answer: 1,
+        explain: "1 kuintal = 100 kg, sehingga 4.500 kg = 4.500 : 100 = <strong>45 kuintal</strong>."
+      },
+      {
+        id: "A3", pkg: "A", type: "pg", ind: 3, cat: "Konversi Satuan Dasar", level: "Mudah",
+        text: `Lama waktu <strong>2${F(1,4)} jam</strong> sama dengan ... menit.`,
+        options: ["115", "125", "135", "145"], answer: 2,
+        explain: `2${F(1,4)} jam = (2 × 60) + 15 = 120 + 15 = <strong>135 menit</strong>.`
+      },
+      {
+        id: "A4", pkg: "A", type: "pg", ind: 4, cat: "Konversi Satuan Dasar", level: "Mudah",
+        text: "Luas permukaan papan tulis adalah <strong>35.000 cm²</strong>. Luas tersebut jika diubah ke satuan m² adalah ...",
+        options: ["0,35 m²", "3,5 m²", "35 m²", "350 m²"], answer: 1,
+        explain: "1 m² = 10.000 cm², sehingga 35.000 cm² = 35.000 : 10.000 = <strong>3,5 m²</strong>."
+      },
+      {
+        id: "A5", pkg: "A", type: "pg", ind: 5, cat: "Konversi Satuan Dasar", level: "Mudah",
+        text: "Volume air dalam galon adalah <strong>28 liter</strong>. Volume tersebut sama dengan ... ml.",
+        options: ["280", "2.800", "28.000", "280.000"], answer: 2,
+        explain: "1 liter = 1.000 ml, sehingga 28 liter = 28 × 1.000 = <strong>28.000 ml</strong>."
+      },
+      {
+        id: "A6", pkg: "A", type: "pg", ind: 6, cat: "Operasi Hitung & Akar Kuadrat", level: "Sedang",
+        text: "Hasil dari <strong>850 cm + 65 dm</strong> = ... meter.",
+        options: ["14 m", "15 m", "16 m", "17 m"], answer: 1,
+        explain: "850 cm = 8,5 m dan 65 dm = 6,5 m. Jumlah = 8,5 + 6,5 = <strong>15 m</strong>."
+      },
+      {
+        id: "A7", pkg: "A", type: "pg", ind: 7, cat: "Operasi Hitung & Akar Kuadrat", level: "Sedang",
+        text: "Hasil dari <strong>2 ton + 45 kuintal</strong> = ... kg.",
+        options: ["2.450 kg", "4.700 kg", "6.500 kg", "65.000 kg"], answer: 2,
+        explain: "2 ton = 2.000 kg dan 45 kuintal = 4.500 kg. Jumlah = 2.000 + 4.500 = <strong>6.500 kg</strong>."
+      },
+      {
+        id: "A8", pkg: "A", type: "pg", ind: 8, cat: "Operasi Hitung & Akar Kuadrat", level: "Sedang",
+        text: "Hasil dari <strong>3 menit + 30 detik</strong> = ... menit.",
+        options: ["3,25 menit", "3,3 menit", "3,5 menit", "3,75 menit"], answer: 2,
+        explain: "30 detik = 30/60 menit = 0,5 menit. Jadi 3 + 0,5 = <strong>3,5 menit</strong>."
+      },
+      {
+        id: "A9", pkg: "A", type: "pg", ind: 9, cat: "Operasi Hitung & Akar Kuadrat", level: "Sedang",
+        text: "Hasil dari <strong>60 m² : 4 cm²</strong> = ...",
+        options: ["1.500", "15.000", "150.000", "1.500.000"], answer: 2,
+        explain: "60 m² = 60 × 10.000 = 600.000 cm². Hasil = 600.000 : 4 = <strong>150.000</strong>."
+      },
+      {
+        id: "A10", pkg: "A", type: "pg", ind: 10, cat: "Operasi Hitung & Akar Kuadrat", level: "Sedang",
+        text: "Hasil dari <strong>2,4 liter : 400 ml</strong> = ...",
+        options: ["4", "6", "8", "60"], answer: 1,
+        explain: "2,4 liter = 2.400 ml. Hasil = 2.400 : 400 = <strong>6</strong>."
+      },
+      {
+        id: "A11", pkg: "A", type: "pg", ind: 11, cat: "Operasi Hitung & Akar Kuadrat", level: "Sedang",
+        text: "Hasil dari <strong>64² &minus; &radic;2.116</strong> adalah ...",
+        options: ["4.040", "4.050", "4.060", "4.142"], answer: 1,
+        explain: "64² = 4.096 dan &radic;2.116 = 46. Hasil = 4.096 &minus; 46 = <strong>4.050</strong>."
+      },
+      {
+        id: "A12", pkg: "A", type: "pg", ind: 12, cat: "Bangun Datar & Ruang", level: "Mudah",
+        text: "Perhatikan gambar persegi berikut! Luas persegi di bawah ini adalah ... cm².",
+        svg: svgPersegiSisi("38 cm"),
+        options: ["1.344", "1.444", "1.484", "1.524"], answer: 1,
+        explain: "Luas persegi = s × s = 38 × 38 = <strong>1.444 cm²</strong>."
+      },
+      {
+        id: "A13", pkg: "A", type: "pg", ind: 13, cat: "Bangun Datar & Ruang", level: "Sedang",
+        text: "Perhatikan gambar persegi berikut! Panjang sisi persegi di bawah ini adalah ... cm.",
+        svg: svgPersegiLuas("L = 1.764 cm²"),
+        options: ["38", "42", "44", "48"], answer: 1,
+        explain: "Panjang sisi s = &radic;1.764 = <strong>42 cm</strong>."
+      },
+      {
+        id: "A14", pkg: "A", type: "pg", ind: 14, cat: "Bangun Datar & Ruang", level: "Mudah",
+        text: "Perhatikan gambar balok di bawah ini! Volume balok tersebut adalah ... cm³.",
+        svg: svgBalok("14 cm", "6 cm", "8 cm"),
+        options: ["576", "648", "672", "720"], answer: 2,
+        explain: "Volume balok = p × l × t = 14 × 6 × 8 = <strong>672 cm³</strong>."
+      },
+      {
+        id: "A15", pkg: "A", type: "pg", ind: 15, cat: "Soal Cerita & Berpapasan", level: "Sedang",
+        text: "Bima berlari pagi sejauh <strong>2,4 km</strong> dalam waktu <strong>20 menit</strong>. Kecepatan rata-rata Bima berlari adalah ... meter/menit.",
+        options: ["80", "100", "120", "140"], answer: 2,
+        explain: "2,4 km = 2.400 m. Kecepatan = 2.400 m : 20 menit = <strong>120 meter/menit</strong>."
+      },
+      {
+        id: "A16", pkg: "A", type: "pg", ind: 16, cat: "Soal Cerita & Berpapasan", level: "Sulit",
+        text: "Rafa menyambung tiga potong bambu untuk membuat tiang jemuran. Panjang bambu masing-masing adalah <strong>180 cm, 15 dm, dan 1,45 m</strong>. Setiap penyambungan menghimpitkan ujung bambu sepanjang <strong>12 cm</strong>. Panjang tiang bambu sambungan yang terbentuk adalah ... cm.",
+        options: ["439", "451", "463", "475"], answer: 1,
+        explain: "15 dm = 150 cm; 1,45 m = 145 cm. Ada 2 sambungan: 180 + 150 + 145 &minus; (2 × 12) = 475 &minus; 24 = <strong>451 cm</strong>."
+      },
+      {
+        id: "A17", pkg: "A", type: "pg", ind: 17, cat: "Soal Cerita & Berpapasan", level: "Sedang",
+        text: "Pak Dani memanen gabah sebanyak <strong>2,5 kuintal</strong>, jagung <strong>1.200 ons</strong>, dan kedelai <strong>85 kg</strong>. Berat seluruh hasil panen Pak Dani adalah ... kg.",
+        options: ["435", "445", "455", "465"], answer: 2,
+        explain: "2,5 kuintal = 250 kg; 1.200 ons = 120 kg. Total = 250 + 120 + 85 = <strong>455 kg</strong>."
+      },
+      {
+        id: "A18", pkg: "A", type: "pg", ind: 18, cat: "Soal Cerita & Berpapasan", level: "Sedang",
+        text: "Dinda belajar Matematika mulai pukul <strong>18.30 sampai 19.45</strong>. Setelah beristirahat, ia belajar Bahasa Inggris mulai pukul <strong>20.10 sampai 21.05</strong>. Total lama waktu Dinda belajar adalah ... menit.",
+        options: ["120", "125", "130", "135"], answer: 2,
+        explain: "Matematika = 75 menit; Bahasa Inggris = 55 menit. Total = 75 + 55 = <strong>130 menit</strong>."
+      },
+      {
+        id: "A19", pkg: "A", type: "pg", ind: 19, cat: "Soal Cerita & Berpapasan", level: "Sulit",
+        text: "Clara memiliki <strong>5 lembar</strong> karton persegi panjang berukuran panjang <strong>5 dm</strong> dan lebar <strong>4 dm</strong>. Semua karton dipotong menjadi kartu berukuran <strong>10 cm × 8 cm</strong>. Jumlah kartu maksimal yang dapat dibuat Clara adalah ... kartu.",
+        options: ["100", "120", "125", "150"], answer: 2,
+        explain: "5 dm = 50 cm; 4 dm = 40 cm. Jumlah kartu = (5 × 50 × 40) : (10 × 8) = 5 × 5 × 5 = <strong>125 kartu</strong>."
+      },
+      {
+        id: "A20", pkg: "A", type: "pg", ind: 20, cat: "Soal Cerita & Berpapasan", level: "Sulit",
+        text: "Bella memiliki <strong>6 botol</strong> air mineral berisi <strong>500 ml</strong> dan <strong>3 botol</strong> besar berisi <strong>1,2 liter</strong>. Setiap hari Bella minum rata-rata <strong>800 ml</strong>. Semua air minum Bella akan habis pada hari ke-...",
+        options: ["7", "8", "9", "10"], answer: 2,
+        explain: "Total air = (6 × 500) + (3 × 1.200) = 6.600 ml. Lama habis = 6.600 : 800 = 8,25 &rarr; habis pada hari ke-<strong>9</strong>."
+      },
+      {
+        id: "A21", pkg: "A", type: "pg", ind: 21, cat: "Bangun Datar & Ruang", level: "Mudah",
+        text: "Pak Budi memiliki kebun berbentuk persegi panjang dengan panjang <strong>24 m</strong> dan lebar <strong>15 m</strong>. Luas kebun Pak Budi adalah ... m².",
+        options: ["340", "350", "360", "380"], answer: 2,
+        explain: "Luas = p × l = 24 × 15 = <strong>360 m²</strong>."
+      },
+      {
+        id: "A22", pkg: "A", type: "pg", ind: 22, cat: "Bangun Datar & Ruang", level: "Sulit",
+        text: "Tania memiliki taplak meja berbentuk persegi dengan luas <strong>5.184 cm²</strong>. Keliling taplak meja Tania adalah ... cm.",
+        options: ["264", "272", "288", "296"], answer: 2,
+        explain: "Sisi s = &radic;5.184 = 72 cm. Keliling = 4 × 72 = <strong>288 cm</strong>."
+      },
+      {
+        id: "A23", pkg: "A", type: "pg", ind: 23, cat: "Bangun Datar & Ruang", level: "Sedang",
+        text: `Sebuah akuarium berbentuk kubus memiliki panjang rusuk <strong>16 cm</strong> dan berisi air sebanyak <strong>${F(3,4)} bagian</strong>. Volume air dalam akuarium tersebut adalah ... cm³.`,
+        options: ["2.048", "3.072", "3.584", "4.096"], answer: 1,
+        explain: `Volume air = ${F(3,4)} × 16 × 16 × 16 = 3 × 4 × 256 = <strong>3.072 cm³</strong>.`
+      },
+      {
+        id: "A24", pkg: "A", type: "pg", ind: 24, cat: "Bangun Datar & Ruang", level: "Sulit",
+        text: "Kotak penyimpanan kubus berusuk <strong>1 m</strong> akan diisi penuh oleh dus makanan berukuran <strong>20 cm × 20 cm × 10 cm</strong>. Jumlah dus maksimal yang dapat dimasukkan adalah ... dus.",
+        options: ["200", "225", "250", "300"], answer: 2,
+        explain: "1 m = 100 cm. Jumlah dus = (100 × 100 × 100) : (20 × 20 × 10) = 5 × 5 × 10 = <strong>250 dus</strong>."
+      },
+      {
+        id: "A25", pkg: "A", type: "pg", ind: 25, cat: "Soal Cerita & Berpapasan", level: "Sulit",
+        text: "Jarak rumah Fajar dan Reno adalah <strong>24 km</strong>. Fajar bersepeda berangkat pukul <strong>08.00</strong> dengan kecepatan <strong>14 km/jam</strong>. Pada saat sama, Reno berangkat dari arah berlawanan dengan kecepatan <strong>16 km/jam</strong>. Mereka akan berpapasan pada pukul ...",
+        options: ["08.40", "08.45", "08.48", "08.50"], answer: 2,
+        explain: `Waktu = 24 : (14 + 16) = ${F(24,30)} = ${F(4,5)} jam = 48 menit. Berpapasan pukul 08.00 + 48 menit = <strong>08.48</strong>.`
+      },
+
+      // -------- PAKET B: ISIAN SINGKAT (25 SOAL) --------
+      {
+        id: "B1", pkg: "B", type: "short", ind: 1, cat: "Konversi Satuan Dasar", level: "Mudah",
+        text: "Jarak sekolah ke rumah Dimas adalah <strong>3,75 km</strong>. Jika dinyatakan dalam meter, jarak tersebut adalah ...",
+        unit: "m", accepted: ["3750"], displayAnswer: "3.750 m",
+        explain: "3,75 km = 3,75 × 1.000 = <strong>3.750 m</strong>."
+      },
+      {
+        id: "B2", pkg: "B", type: "short", ind: 2, cat: "Konversi Satuan Dasar", level: "Mudah",
+        text: "Sebuah mobil bak terbuka membawa muatan pasir seberat <strong>2,4 ton</strong>. Berat pasir tersebut sama dengan ...",
+        unit: "kg", accepted: ["2400"], displayAnswer: "2.400 kg",
+        explain: "2,4 ton = 2,4 × 1.000 = <strong>2.400 kg</strong>."
+      },
+      {
+        id: "B3", pkg: "B", type: "short", ind: 3, cat: "Konversi Satuan Dasar", level: "Mudah",
+        text: `Lama perjalanan bus dari kota A ke kota B adalah <strong>3${F(1,2)} jam</strong>. Lama perjalanan tersebut sama dengan ...`,
+        unit: "menit", accepted: ["210"], displayAnswer: "210 menit",
+        explain: "(3 × 60) + 30 = 180 + 30 = <strong>210 menit</strong>."
+      },
+      {
+        id: "B4", pkg: "B", type: "short", ind: 4, cat: "Konversi Satuan Dasar", level: "Mudah",
+        text: "Luas sebuah karpet ruang tamu adalah <strong>4,5 m²</strong>. Jika diubah ke satuan cm², luas karpet tersebut adalah ...",
+        unit: "cm²", accepted: ["45000"], displayAnswer: "45.000 cm²",
+        explain: "4,5 × 10.000 = <strong>45.000 cm²</strong>."
+      },
+      {
+        id: "B5", pkg: "B", type: "short", ind: 5, cat: "Konversi Satuan Dasar", level: "Mudah",
+        text: "Sebuah jeriken berisi <strong>6.500 ml</strong> minyak goreng. Volume minyak goreng tersebut sama dengan ...",
+        unit: "dm³", accepted: ["6.5", "6,5"], displayAnswer: "6,5 dm³",
+        explain: "1 dm³ = 1 liter = 1.000 ml, sehingga 6.500 : 1.000 = <strong>6,5 dm³</strong>."
+      },
+      {
+        id: "B6", pkg: "B", type: "short", ind: 6, cat: "Operasi Hitung & Akar Kuadrat", level: "Sedang",
+        text: "Hitunglah hasil dari <strong>2,4 km &minus; 800 m + 50 dam</strong> dalam satuan meter!",
+        unit: "m", accepted: ["2100"], displayAnswer: "2.100 m",
+        explain: "2.400 m &minus; 800 m + 500 m = <strong>2.100 m</strong>."
+      },
+      {
+        id: "B7", pkg: "B", type: "short", ind: 7, cat: "Operasi Hitung & Akar Kuadrat", level: "Sedang",
+        text: "Hitunglah hasil dari <strong>1,5 ton &minus; 6 kuintal + 250 ons</strong> dalam satuan kg!",
+        unit: "kg", accepted: ["925"], displayAnswer: "925 kg",
+        explain: "1.500 kg &minus; 600 kg + 25 kg = <strong>925 kg</strong>."
+      },
+      {
+        id: "B8", pkg: "B", type: "short", ind: 8, cat: "Operasi Hitung & Akar Kuadrat", level: "Sedang",
+        text: "Hitunglah hasil dari <strong>2 jam + 15 menit &minus; 900 detik</strong> dalam satuan menit!",
+        unit: "menit", accepted: ["120"], displayAnswer: "120 menit",
+        explain: "120 menit + 15 menit &minus; 15 menit = <strong>120 menit</strong>."
+      },
+      {
+        id: "B9", pkg: "B", type: "short", ind: 9, cat: "Operasi Hitung & Akar Kuadrat", level: "Sedang",
+        text: "Hitunglah hasil dari <strong>3 m² + 450 dm²</strong> dalam satuan dm²!",
+        unit: "dm²", accepted: ["750"], displayAnswer: "750 dm²",
+        explain: "3 m² = 300 dm², sehingga 300 + 450 = <strong>750 dm²</strong>."
+      },
+      {
+        id: "B10", pkg: "B", type: "short", ind: 10, cat: "Operasi Hitung & Akar Kuadrat", level: "Sedang",
+        text: "Hitunglah hasil dari <strong>3,5 dm³ + 2.500 cm³</strong> dalam satuan liter!",
+        unit: "liter", accepted: ["6"], displayAnswer: "6 liter",
+        explain: "3,5 dm³ = 3,5 liter dan 2.500 cm³ = 2,5 liter. Jumlah = <strong>6 liter</strong>."
+      },
+      {
+        id: "B11", pkg: "B", type: "short", ind: 11, cat: "Operasi Hitung & Akar Kuadrat", level: "Sedang",
+        text: "Tentukan hasil dari <strong>53² + &radic;4.096</strong>!",
+        unit: "", accepted: ["2873"], displayAnswer: "2.873",
+        explain: "53² = 2.809 dan &radic;4.096 = 64. Hasil = 2.809 + 64 = <strong>2.873</strong>."
+      },
+      {
+        id: "B12", pkg: "B", type: "short", ind: 12, cat: "Bangun Datar & Ruang", level: "Mudah",
+        text: "Hitunglah luas persegi pada gambar di bawah ini!",
+        svg: svgPersegiSisi("56 cm"),
+        unit: "cm²", accepted: ["3136"], displayAnswer: "3.136 cm²",
+        explain: "Luas = 56 × 56 = <strong>3.136 cm²</strong>."
+      },
+      {
+        id: "B13", pkg: "B", type: "short", ind: 13, cat: "Bangun Datar & Ruang", level: "Sedang",
+        text: "Tentukan panjang sisi persegi pada gambar di bawah ini!",
+        svg: svgPersegiLuas("L = 2.916 cm²"),
+        unit: "cm", accepted: ["54"], displayAnswer: "54 cm",
+        explain: "Sisi = &radic;2.916 = <strong>54 cm</strong>."
+      },
+      {
+        id: "B14", pkg: "B", type: "short", ind: 14, cat: "Bangun Datar & Ruang", level: "Mudah",
+        text: "Hitunglah volume balok pada gambar di bawah ini!",
+        svg: svgBalok("15 cm", "8 cm", "10 cm"),
+        unit: "cm³", accepted: ["1200"], displayAnswer: "1.200 cm³",
+        explain: "Volume = 15 × 8 × 10 = <strong>1.200 cm³</strong>."
+      },
+      {
+        id: "B15", pkg: "B", type: "short", ind: 15, cat: "Soal Cerita & Berpapasan", level: "Sedang",
+        text: "Sebuah sepeda motor menempuh jarak <strong>135 km</strong> dengan kecepatan rata-rata <strong>45 km/jam</strong>. Berapa menit waktu yang diperlukan?",
+        unit: "menit", accepted: ["180"], displayAnswer: "180 menit",
+        explain: "Waktu = 135 : 45 = 3 jam = 3 × 60 = <strong>180 menit</strong>."
+      },
+      {
+        id: "B16", pkg: "B", type: "short", ind: 16, cat: "Soal Cerita & Berpapasan", level: "Sulit",
+        text: "Sinta menyambung tiga potong pita yang panjangnya <strong>1,2 m, 14 dm, dan 95 cm</strong>. Setiap sambungan menghimpitkan ujung pita sepanjang <strong>10 cm</strong>. Berapa cm panjang pita setelah disambung?",
+        unit: "cm", accepted: ["335"], displayAnswer: "335 cm",
+        explain: "120 + 140 + 95 &minus; (2 × 10) = 355 &minus; 20 = <strong>335 cm</strong>."
+      },
+      {
+        id: "B17", pkg: "B", type: "short", ind: 17, cat: "Soal Cerita & Berpapasan", level: "Sedang",
+        text: "Sebuah truk mengangkut beras <strong>1,2 ton</strong>, gula <strong>4,5 kuintal</strong>, dan minyak goreng <strong>1.500 ons</strong>. Berapa kg berat seluruh muatan truk tersebut?",
+        unit: "kg", accepted: ["1800"], displayAnswer: "1.800 kg",
+        explain: "1.200 kg + 450 kg + 150 kg = <strong>1.800 kg</strong>."
+      },
+      {
+        id: "B18", pkg: "B", type: "short", ind: 18, cat: "Soal Cerita & Berpapasan", level: "Sedang",
+        text: "Kevin berlatih renang pukul <strong>07.25–08.40</strong>, istirahat, lalu berlatih lagi pukul <strong>09.05–10.15</strong>. Berapa menit total waktu Kevin berlatih?",
+        unit: "menit", accepted: ["145"], displayAnswer: "145 menit",
+        explain: "Sesi 1 = 75 menit; Sesi 2 = 70 menit. Total = 75 + 70 = <strong>145 menit</strong>."
+      },
+      {
+        id: "B19", pkg: "B", type: "short", ind: 19, cat: "Soal Cerita & Berpapasan", level: "Sulit",
+        text: "Edo memiliki <strong>3 lembar</strong> kertas berukuran <strong>6 dm × 4 dm</strong> yang dipotong menjadi stiker berukuran <strong>12 cm × 5 cm</strong>. Berapa jumlah stiker maksimal yang dapat dibuat?",
+        unit: "stiker", accepted: ["120"], displayAnswer: "120 stiker",
+        explain: "Jumlah stiker = (3 × 60 × 40) : (12 × 5) = 3 × 5 × 8 = <strong>120 stiker</strong>."
+      },
+      {
+        id: "B20", pkg: "B", type: "short", ind: 20, cat: "Soal Cerita & Berpapasan", level: "Sulit",
+        text: "Leo memiliki <strong>4 botol</strong> jus berisi <strong>750 ml</strong> dan <strong>2 botol</strong> besar berisi <strong>1,5 liter</strong>. Jika Leo minum <strong>600 ml</strong> setiap hari, berapa hari seluruh jus akan habis?",
+        unit: "hari", accepted: ["10"], displayAnswer: "10 hari",
+        explain: "Total jus = (4 × 750) + (2 × 1.500) = 6.000 ml. Lama habis = 6.000 : 600 = <strong>10 hari</strong>."
+      },
+      {
+        id: "B21", pkg: "B", type: "short", ind: 21, cat: "Bangun Datar & Ruang", level: "Mudah",
+        text: "Lapangan olahraga sekolah berbentuk persegi panjang dengan panjang <strong>28 m</strong> dan lebar <strong>16 m</strong>. Berapa m² luas lapangan tersebut?",
+        unit: "m²", accepted: ["448"], displayAnswer: "448 m²",
+        explain: "Luas = 28 × 16 = <strong>448 m²</strong>."
+      },
+      {
+        id: "B22", pkg: "B", type: "short", ind: 22, cat: "Bangun Datar & Ruang", level: "Sulit",
+        text: "Sebidang taman berbentuk persegi memiliki luas <strong>3.969 m²</strong>. Berapa meter keliling taman tersebut?",
+        unit: "m", accepted: ["252"], displayAnswer: "252 m",
+        explain: "Sisi = &radic;3.969 = 63 m. Keliling = 4 × 63 = <strong>252 m</strong>."
+      },
+      {
+        id: "B23", pkg: "B", type: "short", ind: 23, cat: "Bangun Datar & Ruang", level: "Sedang",
+        text: `Sebuah bak mandi berbentuk kubus memiliki panjang rusuk <strong>60 cm</strong> dan berisi air <strong>${F(2,3)} bagian</strong>. Berapa liter volume air di dalam bak mandi tersebut?`,
+        unit: "liter", accepted: ["144"], displayAnswer: "144 liter",
+        explain: `Volume = ${F(2,3)} × 60 × 60 × 60 = 144.000 cm³ = <strong>144 liter</strong>.`
+      },
+      {
+        id: "B24", pkg: "B", type: "short", ind: 24, cat: "Bangun Datar & Ruang", level: "Sulit",
+        text: "Sebuah kardus besar berbentuk kubus berusuk <strong>80 cm</strong> diisi penuh dengan kotak sepatu berukuran <strong>20 cm × 16 cm × 10 cm</strong>. Berapa banyak kotak sepatu yang dapat dimuat?",
+        unit: "kotak", accepted: ["160"], displayAnswer: "160 kotak",
+        explain: "Jumlah kotak = (80 × 80 × 80) : (20 × 16 × 10) = 4 × 5 × 8 = <strong>160 kotak</strong>."
+      },
+      {
+        id: "B25", pkg: "B", type: "short", ind: 25, cat: "Soal Cerita & Berpapasan", level: "Sulit",
+        text: "Jarak kota P dan Q adalah <strong>180 km</strong>. Mobil A berangkat pukul <strong>07.15</strong> dengan kecepatan <strong>55 km/jam</strong>, saat yang sama Mobil B berangkat dari arah berlawanan dengan kecepatan <strong>65 km/jam</strong>. Pukul berapa kedua mobil berpapasan?",
+        unit: "(format HH.MM)", accepted: ["08.45", "8.45", "08:45", "8:45"], isTime: true, displayAnswer: "08.45",
+        explain: "Waktu = 180 : (55 + 65) = 1,5 jam = 1 jam 30 menit. Berpapasan pukul 07.15 + 1 jam 30 menit = <strong>08.45</strong>."
+      }
+    ];
+
+    // ==================== STATE ====================
+    const state = {
+      studentName: "",
+      pkg: "A",
+      mode: "practice",
+      level: "ALL",
+      timerMinutes: 45,
+      shuffle: false,
+      activeQuestions: [],
+      currentIndex: 0,
+      answers: {},       // q.id -> number (PG) or string (short)
+      checkedShort: {},  // q.id -> boolean (for practice mode short answer)
+      flagged: {},       // q.id -> boolean
+      startTime: null,
+      remainingSec: 0,
+      timerInterval: null,
+      reviewFilter: "all"
+    };
+
+    // ==================== DOM REFS ====================
+    const el = (id) => document.getElementById(id);
+    const screenStart = el("screenStart");
+    const screenQuiz = el("screenQuiz");
+    const screenResult = el("screenResult");
+    const headerControls = el("headerControls");
+    const timerBadge = el("timerBadge");
+    const finishModal = el("finishModal");
+
+    // ==================== HELPERS ====================
+    function normalizeShort(raw, q) {
+      let s = String(raw || "").trim().toLowerCase();
+      if (!s) return "";
+      if (q.isTime) {
+        s = s.replace(/^pukul\s*/, "").replace(":", ".");
+        return s;
+      }
+      // Remove unit words, spaces, and thousands dots
+      s = s.replace(/\s+/g, "").replace(/(cm2|cm²|cm3|cm³|dm2|dm²|dm3|dm³|m2|m²|liter|menit|hari|stiker|kotak|kg|km|cm|m)$/i, "");
+      // If has both dot and comma, or dot followed by 3 digits -> dot is thousands separator
+      if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) {
+        s = s.replace(/\./g, "");
+      }
+      s = s.replace(",", ".");
+      const num = Number(s);
+      return Number.isFinite(num) ? String(num) : s;
+    }
+
+    function isQuestionCorrect(q, ans) {
+      if (ans === undefined || ans === null || ans === "") return false;
+      if (q.type === "pg") return ans === q.answer;
+      const norm = normalizeShort(ans, q);
+      return q.accepted.some((acc) => normalizeShort(acc, q) === norm);
+    }
+
+    function formatClock(totalSec) {
+      const m = Math.floor(Math.max(0, totalSec) / 60);
+      const s = Math.max(0, totalSec) % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function getFilteredPool() {
+      return QUESTIONS.filter((q) => {
+        const okPkg = state.pkg === "ALL" || q.pkg === state.pkg;
+        const okLvl = state.level === "ALL" || q.level === state.level;
+        return okPkg && okLvl;
+      });
+    }
+
+    function updateStartCount() {
+      const n = getFilteredPool().length;
+      el("selectedCountInfo").textContent = `${n} soal siap dikerjakan`;
+      el("btnStart").disabled = n === 0;
+    }
+
+    // ==================== START SCREEN CONTROLS ====================
+    document.querySelectorAll(".pkg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.pkg = btn.dataset.pkg;
+        document.querySelectorAll(".pkg-btn").forEach((b) => {
+          const active = b.dataset.pkg === state.pkg;
+          b.className = active
+            ? "pkg-btn text-left p-3.5 rounded-xl border-2 border-cyan-600 bg-cyan-50/70 transition"
+            : "pkg-btn text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition";
         });
-      }
+        updateStartCount();
+      });
+    });
 
-      function updatePreviewCount() {
-        const pool = getSelectedPool();
-        document.getElementById('previewCount').textContent = `${pool.length} Soal`;
-        const btn = document.getElementById('btnStartSim');
-        btn.disabled = pool.length === 0;
-        btn.classList.toggle('opacity-50', pool.length === 0);
-      }
-
-      function showView(viewId) {
-        ['viewStart', 'viewExam', 'viewResult'].forEach(id => {
-          document.getElementById(id).classList.toggle('hidden', id !== viewId);
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll(".mode-btn").forEach((b) => {
+          const active = b.dataset.mode === state.mode;
+          b.className = active
+            ? "mode-btn text-left p-3.5 rounded-xl border-2 border-cyan-600 bg-cyan-50/70 transition"
+            : "mode-btn text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition";
         });
-        document.getElementById('headerLiveControls').classList.toggle('hidden', viewId !== 'viewExam');
-      }
+        el("timerOptionBox").classList.toggle("hidden", state.mode !== "exam");
+      });
+    });
 
-      function startTimer() {
-        if (state.timerId) clearInterval(state.timerId);
-        const timerBox = document.getElementById('timerBox');
-        if (state.simMode !== 'ujian' || state.durationMin === 0) {
-          timerBox.classList.add('hidden');
-          return;
+    el("selectLevel").addEventListener("change", (e) => {
+      state.level = e.target.value;
+      updateStartCount();
+    });
+    el("selectTimer").addEventListener("change", (e) => {
+      state.timerMinutes = Number(e.target.value);
+    });
+    el("chkShuffle").addEventListener("change", (e) => {
+      state.shuffle = e.target.checked;
+    });
+
+    el("btnStart").addEventListener("click", startQuiz);
+
+    function startQuiz() {
+      state.studentName = el("inputStudentName").value.trim();
+      let pool = getFilteredPool().slice();
+      if (state.shuffle) {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
         }
-        state.secondsLeft = state.durationMin * 60;
-        timerBox.classList.remove('hidden');
-        const renderClock = () => {
-          const m = Math.floor(state.secondsLeft / 60);
-          const s = state.secondsLeft % 60;
-          document.getElementById('timerText').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        };
-        renderClock();
-        state.timerId = setInterval(() => {
-          state.secondsLeft--;
-          renderClock();
-          if (state.secondsLeft <= 0) {
-            clearInterval(state.timerId);
-            state.timerId = null;
-            finishSimulation();
+      }
+      state.activeQuestions = pool;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.checkedShort = {};
+      state.flagged = {};
+      state.startTime = Date.now();
+
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      if (state.mode === "exam" && state.timerMinutes > 0) {
+        state.remainingSec = state.timerMinutes * 60;
+        timerBadge.textContent = formatClock(state.remainingSec);
+        timerBadge.classList.remove("hidden");
+        state.timerInterval = setInterval(() => {
+          state.remainingSec -= 1;
+          timerBadge.textContent = formatClock(state.remainingSec);
+          if (state.remainingSec <= 0) {
+            clearInterval(state.timerInterval);
+            finishQuiz();
           }
         }, 1000);
+      } else {
+        timerBadge.classList.add("hidden");
       }
 
-      function startSimulation() {
-        state.studentName = document.getElementById('inpStudentName').value.trim();
-        state.durationMin = Number(document.getElementById('selDuration').value);
-        state.activeList = getSelectedPool();
-        if (state.activeList.length === 0) return;
-        state.curIdx = 0;
-        state.answers = {};
-        state.flags = new Set();
-        state.startTimeMs = Date.now();
-        showView('viewExam');
-        startTimer();
-        renderQuestion();
+      screenStart.classList.add("hidden");
+      screenResult.classList.add("hidden");
+      screenQuiz.classList.remove("hidden");
+      headerControls.classList.remove("hidden");
+      headerControls.classList.add("flex");
+
+      el("quizModePill").textContent = state.mode === "practice" ? "Mode Latihan" : "Simulasi Ujian ASAS";
+      renderQuestion();
+      renderNav();
+    }
+
+    // ==================== RENDER QUESTION ====================
+    function renderQuestion() {
+      const q = state.activeQuestions[state.currentIndex];
+      const total = state.activeQuestions.length;
+      const ans = state.answers[q.id];
+
+      el("quizProgressText").textContent = `Soal ${state.currentIndex + 1} dari ${total}`;
+      el("quizProgressBar").style.width = `${Math.round(((state.currentIndex + 1) / total) * 100)}%`;
+
+      const answeredCount = state.activeQuestions.filter((item) => {
+        const a = state.answers[item.id];
+        return a !== undefined && a !== null && String(a).trim() !== "";
+      }).length;
+      el("quizAnsweredText").textContent = `${answeredCount}/${total} terjawab`;
+      el("navSummary").textContent = `${answeredCount}/${total}`;
+
+      el("qBadgeNum").textContent = `Soal #${state.currentIndex + 1}`;
+      el("qBadgePkg").textContent = q.pkg === "A" ? "Paket A • Pilihan Ganda" : "Paket B • Isian Singkat";
+      el("qBadgeCat").textContent = `Kisi-Kisi #${q.ind} • ${q.cat}`;
+
+      const lvlBadge = el("qBadgeLevel");
+      lvlBadge.textContent = q.level;
+      lvlBadge.className = q.level === "Mudah"
+        ? "px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold"
+        : q.level === "Sedang"
+          ? "px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold"
+          : "px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold";
+
+      el("qText").innerHTML = q.text;
+
+      const fig = el("qFigure");
+      if (q.svg) {
+        fig.innerHTML = q.svg;
+        fig.classList.remove("hidden");
+      } else {
+        fig.innerHTML = "";
+        fig.classList.add("hidden");
       }
 
-      function renderNavGrid() {
-        const grid = document.getElementById('navGrid');
-        grid.innerHTML = state.activeList.map((q, idx) => {
-          const answered = state.answers[q.id] !== undefined;
-          const flagged = state.flags.has(q.id);
-          const isCur = idx === state.curIdx;
-          let bg = 'bg-slate-100 text-slate-700 hover:bg-slate-200';
-          if (flagged) {
-            bg = 'bg-amber-400 text-slate-950';
-          } else if (answered) {
-            if (state.simMode === 'latihan') {
-              bg = state.answers[q.id] === q.ans ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
-            } else {
-              bg = 'bg-blue-600 text-white';
+      const pgBox = el("qOptionsPG");
+      const inBox = el("qOptionsInput");
+      const fbBox = el("qFeedback");
+
+      if (q.type === "pg") {
+        pgBox.classList.remove("hidden");
+        inBox.classList.add("hidden");
+        const letters = ["A", "B", "C", "D"];
+        pgBox.innerHTML = q.options.map((opt, idx) => {
+          const selected = ans === idx;
+          let cls = "border-slate-200 hover:border-cyan-400 hover:bg-cyan-50/40 bg-white text-slate-800";
+          if (state.mode === "practice" && ans !== undefined) {
+            if (idx === q.answer) {
+              cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+            } else if (selected && idx !== q.answer) {
+              cls = "border-rose-500 bg-rose-50 text-rose-900";
             }
+          } else if (selected) {
+            cls = "border-cyan-600 bg-cyan-50 text-cyan-900 font-semibold";
           }
-          const ring = isCur ? 'ring-2 ring-slate-900 ring-offset-1' : '';
-          return `<button type="button" data-idx="${idx}" class="nav-q-btn h-9 rounded-lg text-xs font-bold transition ${bg} ${ring}">${q.id}</button>`;
-        }).join('');
+          return `
+            <button type="button" data-idx="${idx}" class="pg-opt w-full text-left px-4 py-3 rounded-xl border-2 flex items-center gap-3 transition ${cls}">
+              <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">${letters[idx]}</span>
+              <span class="text-sm sm:text-base">${opt}</span>
+            </button>`;
+        }).join("");
 
-        grid.querySelectorAll('.nav-q-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.curIdx = Number(btn.dataset.idx);
+        pgBox.querySelectorAll(".pg-opt").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.answers[q.id] = Number(btn.dataset.idx);
             renderQuestion();
+            renderNav();
           });
         });
-      }
 
-      function renderQuestion() {
-        const q = state.activeList[state.curIdx];
-        const total = state.activeList.length;
-        const answeredCount = Object.keys(state.answers).length;
-
-        document.getElementById('progressLabel').textContent = `Soal ${state.curIdx + 1} dari ${total}`;
-        document.getElementById('answeredCountLabel').textContent = `Terjawab: ${answeredCount} / ${total}`;
-        document.getElementById('progressBar').style.width = `${Math.round(((state.curIdx + 1) / total) * 100)}%`;
-
-        document.getElementById('activeQNum').textContent = `Nomor ${q.id}`;
-        document.getElementById('activeQCat').textContent = CAT_NAMES[q.cat];
-        const lvlEl = document.getElementById('activeQLvl');
-        lvlEl.textContent = q.level;
-        lvlEl.className = q.level === 'Mudah'
-          ? 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold'
-          : (q.level === 'Sedang'
-              ? 'px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold'
-              : 'px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold');
-
-        const flagBtn = document.getElementById('btnFlagDoubt');
-        const isFlagged = state.flags.has(q.id);
-        flagBtn.textContent = isFlagged ? 'Ditandai Ragu-ragu' : 'Tandai Ragu-ragu';
-        flagBtn.className = isFlagged
-          ? 'px-3 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-bold transition'
-          : 'px-3 py-1 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition';
-
-        document.getElementById('activeQStem').innerHTML = q.stem;
-
-        const figWrap = document.getElementById('activeQFig');
-        if (q.svg) {
-          figWrap.classList.remove('hidden');
-          figWrap.innerHTML = q.svg;
+        if (state.mode === "practice" && ans !== undefined) {
+          showFeedback(q, isQuestionCorrect(q, ans));
         } else {
-          figWrap.classList.add('hidden');
-          figWrap.innerHTML = '';
+          fbBox.classList.add("hidden");
         }
+      } else {
+        pgBox.classList.add("hidden");
+        inBox.classList.remove("hidden");
+        const inp = el("inputShortAnswer");
+        inp.value = ans !== undefined ? ans : "";
+        const unitEl = el("inputUnitLabel");
+        if (q.unit) {
+          unitEl.textContent = q.unit;
+          unitEl.classList.remove("hidden");
+        } else {
+          unitEl.classList.add("hidden");
+        }
+        el("btnCheckShort").classList.toggle("hidden", state.mode !== "practice");
 
-        const picked = state.answers[q.id];
-        const optsEl = document.getElementById('activeQOpts');
-        optsEl.innerHTML = q.opts.map((optHtml, idx) => {
-          let cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-300';
-          if (picked !== undefined) {
-            if (state.simMode === 'latihan') {
-              if (idx === q.ans) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-500';
-              else if (idx === picked) cls = 'bg-rose-50 border-rose-500 text-rose-950';
-            } else {
-              if (idx === picked) cls = 'bg-blue-50 border-blue-600 text-blue-950 ring-1 ring-blue-600';
-            }
-          }
-          return `<button type="button" data-opt="${idx}" class="opt-pick-btn text-left p-3.5 rounded-2xl border-2 text-sm font-medium transition flex items-center gap-3 ${cls}">
-            <span class="w-7 h-7 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-xs font-extrabold shrink-0">${LETTERS[idx]}</span>
-            <span class="leading-snug">${optHtml}</span>
-          </button>`;
-        }).join('');
+        if (state.mode === "practice" && state.checkedShort[q.id]) {
+          showFeedback(q, isQuestionCorrect(q, ans));
+        } else {
+          fbBox.classList.add("hidden");
+        }
+      }
 
-        optsEl.querySelectorAll('.opt-pick-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.answers[q.id] = Number(btn.dataset.opt);
-            renderQuestion();
-          });
-        });
+      // Flag button state
+      const isFlagged = !!state.flagged[q.id];
+      el("btnFlag").textContent = isFlagged ? "Hapus Tanda Ragu" : "Tandai Ragu-ragu";
+      el("btnFlag").className = isFlagged
+        ? "px-3.5 py-2 rounded-xl border border-amber-500 bg-amber-400 text-slate-900 font-semibold text-sm transition"
+        : "px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm transition";
 
-        // Latihan mode immediate feedback
-        const fbEl = document.getElementById('latihanFeedback');
-        const expEl = document.getElementById('latihanExplanation');
-        const showExpBtn = document.getElementById('btnShowExpLatihan');
-        expEl.innerHTML = q.exp;
+      el("btnPrev").disabled = state.currentIndex === 0;
+      el("btnNext").textContent = state.currentIndex === total - 1 ? "Selesai & Nilai" : "Selanjutnya →";
+    }
 
-        if (state.simMode === 'latihan' && picked !== undefined) {
-          fbEl.classList.remove('hidden');
-          showExpBtn.classList.remove('hidden');
-          if (picked === q.ans) {
-            fbEl.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
-            fbEl.textContent = 'Benar! Jawabanmu sudah tepat.';
+    function showFeedback(q, correct) {
+      const fbBox = el("qFeedback");
+      fbBox.classList.remove("hidden");
+      if (correct) {
+        fbBox.className = "rounded-xl p-4 border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm leading-relaxed";
+        fbBox.innerHTML = `<div class="font-bold mb-1">Tepat sekali!</div><div>${q.explain}</div>`;
+      } else {
+        const keyTxt = q.type === "pg" ? ["A", "B", "C", "D"][q.answer] + ". " + q.options[q.answer] : q.displayAnswer;
+        fbBox.className = "rounded-xl p-4 border border-rose-200 bg-rose-50 text-rose-900 text-sm leading-relaxed";
+        fbBox.innerHTML = `<div class="font-bold mb-1">Belum tepat. Jawaban benar: ${keyTxt}</div><div>${q.explain}</div>`;
+      }
+    }
+
+    el("inputShortAnswer").addEventListener("input", (e) => {
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q || q.type !== "short") return;
+      state.answers[q.id] = e.target.value;
+      renderNav();
+      const total = state.activeQuestions.length;
+      const answeredCount = state.activeQuestions.filter((item) => {
+        const a = state.answers[item.id];
+        return a !== undefined && a !== null && String(a).trim() !== "";
+      }).length;
+      el("quizAnsweredText").textContent = `${answeredCount}/${total} terjawab`;
+      el("navSummary").textContent = `${answeredCount}/${total}`;
+    });
+
+    el("btnCheckShort").addEventListener("click", () => {
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q || q.type !== "short") return;
+      state.answers[q.id] = el("inputShortAnswer").value;
+      state.checkedShort[q.id] = true;
+      renderQuestion();
+      renderNav();
+    });
+
+    el("inputShortAnswer").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && state.mode === "practice") {
+        el("btnCheckShort").click();
+      }
+    });
+
+    function renderNav() {
+      const grid = el("navGrid");
+      grid.innerHTML = state.activeQuestions.map((q, idx) => {
+        const ans = state.answers[q.id];
+        const hasAns = ans !== undefined && ans !== null && String(ans).trim() !== "";
+        const isCurr = idx === state.currentIndex;
+        let cls = "bg-slate-100 text-slate-700 hover:bg-slate-200";
+        if (state.flagged[q.id]) {
+          cls = "bg-amber-400 text-slate-900 font-bold";
+        } else if (hasAns) {
+          if (state.mode === "practice" && (q.type === "pg" || state.checkedShort[q.id])) {
+            cls = isQuestionCorrect(q, ans)
+              ? "bg-emerald-500 text-white font-bold"
+              : "bg-rose-500 text-white font-bold";
           } else {
-            fbEl.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold bg-rose-50 border border-rose-200 text-rose-800';
-            fbEl.textContent = `Belum tepat. Kunci jawaban yang benar adalah ${LETTERS[q.ans]}. Yuk baca pembahasannya!`;
+            cls = "bg-cyan-600 text-white font-bold";
           }
-          expEl.classList.remove('hidden');
-        } else {
-          fbEl.classList.add('hidden');
-          expEl.classList.add('hidden');
-          showExpBtn.classList.toggle('hidden', state.simMode !== 'latihan');
         }
+        const ring = isCurr ? "ring-2 ring-offset-2 ring-slate-900" : "";
+        return `<button type="button" data-nav="${idx}" class="nav-btn h-9 rounded-lg text-xs transition ${cls} ${ring}">${idx + 1}</button>`;
+      }).join("");
 
-        document.getElementById('btnPrevQ').disabled = state.curIdx === 0;
-        document.getElementById('btnPrevQ').classList.toggle('opacity-40', state.curIdx === 0);
-        document.getElementById('btnNextQ').textContent = state.curIdx === total - 1 ? 'Selesai & Lihat Nilai' : 'Berikutnya →';
-
-        renderNavGrid();
-      }
-
-      function finishSimulation() {
-        if (state.timerId) {
-          clearInterval(state.timerId);
-          state.timerId = null;
-        }
-        document.getElementById('confirmModal').classList.add('hidden');
-
-        const elapsedSec = Math.max(1, Math.floor((Date.now() - state.startTimeMs) / 1000));
-        const mins = Math.floor(elapsedSec / 60);
-        const secs = elapsedSec % 60;
-
-        let correct = 0, wrong = 0, blank = 0;
-        const byCat = { pecahan: { c: 0, t: 0 }, rasio: { c: 0, t: 0 }, kubus: { c: 0, t: 0 } };
-        state.activeList.forEach(q => {
-          byCat[q.cat].t++;
-          const ans = state.answers[q.id];
-          if (ans === undefined) blank++;
-          else if (ans === q.ans) { correct++; byCat[q.cat].c++; }
-          else wrong++;
+      grid.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.currentIndex = Number(btn.dataset.nav);
+          renderQuestion();
+          renderNav();
         });
+      });
+    }
 
-        const score = Math.round((correct / state.activeList.length) * 100);
-        const who = state.studentName ? `, ${state.studentName}` : '';
-        document.getElementById('resGreeting').textContent = score >= 80
-          ? `Luar Biasa${who}!`
-          : (score >= 60 ? `Bagus${who}, Terus Berlatih!` : `Semangat Belajar${who}!`);
-        document.getElementById('resTimeTaken').textContent = `Waktu pengerjaan: ${mins} menit ${secs} detik (${state.activeList.length} soal)`;
-        document.getElementById('resScoreBig').textContent = String(score);
-        document.getElementById('resCorrect').textContent = String(correct);
-        document.getElementById('resWrong').textContent = String(wrong);
-        document.getElementById('resBlank').textContent = String(blank);
-
-        const bdEl = document.getElementById('resBreakdown');
-        bdEl.innerHTML = Object.keys(byCat)
-          .filter(k => byCat[k].t > 0)
-          .map(k => {
-            const pct = Math.round((byCat[k].c / byCat[k].t) * 100);
-            return `<div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-1.5">
-              <div class="flex justify-between text-xs font-bold text-slate-800">
-                <span>${CAT_NAMES[k]}</span>
-                <span class="text-blue-700">${byCat[k].c}/${byCat[k].t} (${pct}%)</span>
-              </div>
-              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-                <div class="h-full bg-teal-600 rounded-full" style="width:${pct}%"></div>
-              </div>
-            </div>`;
-          }).join('');
-
-        state.reviewFilter = 'all';
-        renderReviewList();
-        showView('viewResult');
+    el("btnPrev").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestion();
+        renderNav();
       }
+    });
 
-      function renderReviewList() {
-        const listEl = document.getElementById('reviewList');
-        const filtered = state.activeList.filter(q => {
-          const isRight = state.answers[q.id] === q.ans;
-          if (state.reviewFilter === 'correct') return isRight;
-          if (state.reviewFilter === 'wrong') return !isRight;
+    el("btnNext").addEventListener("click", () => {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+        renderNav();
+      } else {
+        openFinishModal();
+      }
+    });
+
+    el("btnFlag").addEventListener("click", () => {
+      const q = state.activeQuestions[state.currentIndex];
+      state.flagged[q.id] = !state.flagged[q.id];
+      renderQuestion();
+      renderNav();
+    });
+
+    // ==================== FINISH MODAL & RESULTS ====================
+    function openFinishModal() {
+      const total = state.activeQuestions.length;
+      const answered = state.activeQuestions.filter((q) => {
+        const a = state.answers[q.id];
+        return a !== undefined && a !== null && String(a).trim() !== "";
+      }).length;
+      const unanswered = total - answered;
+      el("modalSummaryText").textContent = unanswered > 0
+        ? `Kamu sudah menjawab ${answered} dari ${total} soal (masih ada ${unanswered} soal belum dijawab). Yakin ingin mengakhiri dan melihat nilai?`
+        : `Semua ${total} soal sudah terjawab! Siap melihat nilai dan pembahasan lengkap?`;
+      finishModal.classList.remove("hidden");
+    }
+
+    el("btnOpenFinish").addEventListener("click", openFinishModal);
+    el("btnCancelFinish").addEventListener("click", () => finishModal.classList.add("hidden"));
+    el("btnConfirmFinish").addEventListener("click", () => {
+      finishModal.classList.add("hidden");
+      finishQuiz();
+    });
+
+    function finishQuiz() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      const elapsedSec = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+
+      let correct = 0, wrong = 0, blank = 0;
+      const catStats = {};
+
+      state.activeQuestions.forEach((q) => {
+        if (!catStats[q.cat]) catStats[q.cat] = { correct: 0, total: 0 };
+        catStats[q.cat].total += 1;
+        const ans = state.answers[q.id];
+        const hasAns = ans !== undefined && ans !== null && String(ans).trim() !== "";
+        if (!hasAns) {
+          blank += 1;
+        } else if (isQuestionCorrect(q, ans)) {
+          correct += 1;
+          catStats[q.cat].correct += 1;
+        } else {
+          wrong += 1;
+        }
+      });
+
+      const total = state.activeQuestions.length || 1;
+      const score = Math.round((correct / total) * 100);
+
+      el("resScore").textContent = String(score);
+      el("resCorrect").textContent = String(correct);
+      el("resWrong").textContent = String(wrong);
+      el("resBlank").textContent = String(blank);
+      el("resDuration").textContent = formatClock(elapsedSec);
+
+      const who = state.studentName ? `, ${state.studentName}` : "";
+      el("resTitle").textContent = score >= 85
+        ? `Luar Biasa${who}!`
+        : score >= 70
+          ? `Bagus Sekali${who}!`
+          : `Terus Semangat Berlatih${who}!`;
+      el("resSubtitle").textContent = `Kamu berhasil menjawab benar ${correct} dari ${total} soal. Periksa rekap per indikator dan pembahasan di bawah untuk memperkuat pemahamanmu.`;
+
+      el("resCategoryBars").innerHTML = Object.entries(catStats).map(([cat, st]) => {
+        const pct = Math.round((st.correct / st.total) * 100);
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1.5">
+              <span>${cat}</span>
+              <span>${st.correct}/${st.total} (${pct}%)</span>
+            </div>
+            <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-cyan-600 rounded-full" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+      }).join("");
+
+      state.reviewFilter = "all";
+      updateReviewFilterButtons();
+      renderReviewList();
+
+      screenQuiz.classList.add("hidden");
+      headerControls.classList.add("hidden");
+      headerControls.classList.remove("flex");
+      screenResult.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateReviewFilterButtons() {
+      document.querySelectorAll(".rev-filter-btn").forEach((b) => {
+        const active = b.dataset.filter === state.reviewFilter;
+        b.className = active
+          ? "rev-filter-btn px-3 py-1.5 rounded-lg bg-cyan-700 text-white text-xs font-semibold"
+          : "rev-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold";
+      });
+    }
+
+    document.querySelectorAll(".rev-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.reviewFilter = btn.dataset.filter;
+        updateReviewFilterButtons();
+        renderReviewList();
+      });
+    });
+
+    function renderReviewList() {
+      const letters = ["A", "B", "C", "D"];
+      const items = state.activeQuestions
+        .map((q, idx) => ({ q, idx, ans: state.answers[q.id] }))
+        .filter(({ q, ans }) => {
+          const ok = isQuestionCorrect(q, ans);
+          if (state.reviewFilter === "correct") return ok;
+          if (state.reviewFilter === "wrong") return !ok;
           return true;
         });
 
-        if (filtered.length === 0) {
-          listEl.innerHTML = '<p class="text-sm text-slate-500 text-center py-6">Tidak ada soal pada filter ini.</p>';
-          return;
-        }
+      if (items.length === 0) {
+        el("reviewList").innerHTML = `<p class="text-sm text-slate-500 py-4 text-center">Tidak ada soal pada kategori filter ini.</p>`;
+        return;
+      }
 
-        listEl.innerHTML = filtered.map(q => {
-          const picked = state.answers[q.id];
-          const isRight = picked === q.ans;
-          const badge = isRight
-            ? '<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">Benar</span>'
-            : (picked === undefined
-                ? '<span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold">Kosong</span>'
-                : '<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[11px] font-bold">Salah</span>');
-          const userAnsText = picked === undefined ? 'Tidak dijawab' : `${LETTERS[picked]}. ${q.opts[picked]}`;
-          const rightAnsText = `${LETTERS[q.ans]}. ${q.opts[q.ans]}`;
-          return `<div class="rounded-2xl border border-slate-200 p-4 space-y-2">
+      el("reviewList").innerHTML = items.map(({ q, idx, ans }) => {
+        const hasAns = ans !== undefined && ans !== null && String(ans).trim() !== "";
+        const ok = isQuestionCorrect(q, ans);
+        const statusBadge = ok
+          ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">Benar</span>`
+          : hasAns
+            ? `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-xs font-bold">Salah</span>`
+            : `<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-xs font-bold">Kosong</span>`;
+
+        const userText = !hasAns
+          ? "Belum dijawab"
+          : q.type === "pg"
+            ? `${letters[ans]}. ${q.options[ans]}`
+            : String(ans);
+
+        const keyText = q.type === "pg"
+          ? `${letters[q.answer]}. ${q.options[q.answer]}`
+          : q.displayAnswer;
+
+        return `
+          <div class="p-4 rounded-xl border ${ok ? "border-emerald-200 bg-emerald-50/30" : "border-slate-200 bg-white"} space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="font-extrabold text-xs text-slate-900">Soal #${q.id}</span>
-                <span class="text-[11px] text-slate-500 font-semibold">${CAT_NAMES[q.cat]} &bull; ${q.level}</span>
+                <span class="text-xs font-bold text-slate-900">Soal #${idx + 1}</span>
+                <span class="text-xs text-slate-500">• Kisi-Kisi #${q.ind} (${q.pkg === "A" ? "PG" : "Isian"})</span>
               </div>
-              ${badge}
+              ${statusBadge}
             </div>
-            <div class="text-sm text-slate-900 font-medium">${q.stem}</div>
-            ${q.svg ? `<div class="bg-slate-50 rounded-xl p-2 border border-slate-100">${q.svg}</div>` : ''}
+            <div class="text-sm text-slate-800 leading-relaxed">${q.text}</div>
+            ${q.svg ? `<div class="flex justify-center py-1">${q.svg}</div>` : ""}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
-              <div class="bg-slate-50 rounded-lg px-3 py-2 border border-slate-200"><strong>Jawabanmu:</strong> ${userAnsText}</div>
-              <div class="bg-emerald-50 rounded-lg px-3 py-2 border border-emerald-200 text-emerald-900"><strong>Kunci Jawaban:</strong> ${rightAnsText}</div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="text-slate-500">Jawabanmu:</span> <strong class="${ok ? "text-emerald-700" : "text-rose-700"}">${userText}</strong>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
+                <span class="text-emerald-700">Kunci Jawaban:</span> <strong class="text-emerald-900">${keyText}</strong>
+              </div>
             </div>
-            <div class="bg-blue-50/60 border border-blue-100 rounded-lg px-3 py-2 text-xs text-slate-700 leading-relaxed">${q.exp}</div>
+            <div class="text-xs text-slate-700 bg-cyan-50/60 border border-cyan-100 rounded-lg p-3 leading-relaxed">
+              <strong class="text-cyan-900">Pembahasan:</strong> ${q.explain}
+            </div>
           </div>`;
-        }).join('');
+      }).join("");
+    }
+
+    el("btnRetry").addEventListener("click", startQuiz);
+    el("btnBackMenu").addEventListener("click", () => {
+      screenResult.classList.add("hidden");
+      screenStart.classList.remove("hidden");
+      updateStartCount();
+    });
+
+    // ==================== SCRATCHPAD CANVAS ====================
+    const scratchPanel = el("scratchPanel");
+    const scratchCanvas = el("scratchCanvas");
+    const ctx = scratchCanvas.getContext("2d");
+    let drawing = false;
+
+    function resizeScratch() {
+      const rect = scratchCanvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      scratchCanvas.width = rect.width;
+      scratchCanvas.height = rect.height;
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#0f172a";
+    }
+
+    function getPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return { x: t.clientX - rect.left, y: t.clientY - rect.top };
+    }
+
+    scratchCanvas.addEventListener("pointerdown", (e) => {
+      drawing = true;
+      const p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    });
+    scratchCanvas.addEventListener("pointermove", (e) => {
+      if (!drawing) return;
+      const p = getPos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    });
+    window.addEventListener("pointerup", () => { drawing = false; });
+
+    el("btnToggleScratch").addEventListener("click", () => {
+      scratchPanel.classList.toggle("hidden");
+      if (!scratchPanel.classList.contains("hidden")) {
+        setTimeout(resizeScratch, 30);
       }
+    });
+    el("btnCloseScratch").addEventListener("click", () => scratchPanel.classList.add("hidden"));
+    el("btnClearScratch").addEventListener("click", () => {
+      ctx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+    });
 
-      // Scratchpad drawing logic
-      const sCanvas = document.getElementById('scratchCanvas');
-      const sCtx = sCanvas.getContext('2d');
-      let drawing = false;
-      function resizeScratch() {
-        const rect = sCanvas.parentElement.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          sCanvas.width = Math.floor(rect.width);
-          sCanvas.height = Math.floor(rect.height);
-        }
-      }
-      function getSPos(e) {
-        const r = sCanvas.getBoundingClientRect();
-        const cx = e.touches ? e.touches[0].clientX : e.clientX;
-        const cy = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: cx - r.left, y: cy - r.top };
-      }
-      sCanvas.addEventListener('mousedown', e => { drawing = true; const p = getSPos(e); sCtx.beginPath(); sCtx.moveTo(p.x, p.y); });
-      sCanvas.addEventListener('mousemove', e => { if (!drawing) return; const p = getSPos(e); sCtx.lineWidth = 2.2; sCtx.lineCap = 'round'; sCtx.strokeStyle = '#1e3a8a'; sCtx.lineTo(p.x, p.y); sCtx.stroke(); });
-      window.addEventListener('mouseup', () => { drawing = false; });
-      sCanvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; const p = getSPos(e); sCtx.beginPath(); sCtx.moveTo(p.x, p.y); }, { passive: false });
-      sCanvas.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; const p = getSPos(e); sCtx.lineWidth = 2.2; sCtx.lineCap = 'round'; sCtx.strokeStyle = '#1e3a8a'; sCtx.lineTo(p.x, p.y); sCtx.stroke(); }, { passive: false });
-      window.addEventListener('touchend', () => { drawing = false; });
-
-      // Event Listeners: Start Screen
-      document.querySelectorAll('.simmode-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.simMode = btn.dataset.simmode;
-          document.querySelectorAll('.simmode-btn').forEach(b => {
-            const on = b.dataset.simmode === state.simMode;
-            b.className = on
-              ? 'simmode-btn p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition'
-              : 'simmode-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-left hover:border-slate-300 transition';
-          });
-          document.getElementById('timerConfigWrap').classList.toggle('hidden', state.simMode !== 'ujian');
-        });
-      });
-
-      document.querySelectorAll('.fcat-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.filterCat = btn.dataset.fcat;
-          document.querySelectorAll('.fcat-btn').forEach(b => {
-            const on = b.dataset.fcat === state.filterCat;
-            b.className = on
-              ? 'fcat-btn px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white transition'
-              : 'fcat-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
-          });
-          updatePreviewCount();
-        });
-      });
-
-      document.querySelectorAll('.flvl-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.filterLvl = btn.dataset.flvl;
-          document.querySelectorAll('.flvl-btn').forEach(b => {
-            const on = b.dataset.flvl === state.filterLvl;
-            b.className = on
-              ? 'flvl-btn px-2 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition'
-              : 'flvl-btn px-2 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
-          });
-          updatePreviewCount();
-        });
-      });
-
-      document.getElementById('btnStartSim').addEventListener('click', startSimulation);
-
-      // Event Listeners: Exam Screen
-      document.getElementById('btnPrevQ').addEventListener('click', () => {
-        if (state.curIdx > 0) { state.curIdx--; renderQuestion(); }
-      });
-      document.getElementById('btnNextQ').addEventListener('click', () => {
-        if (state.curIdx < state.activeList.length - 1) {
-          state.curIdx++;
-          renderQuestion();
-        } else {
-          openFinishModal();
-        }
-      });
-      document.getElementById('btnFlagDoubt').addEventListener('click', () => {
-        const q = state.activeList[state.curIdx];
-        if (state.flags.has(q.id)) state.flags.delete(q.id);
-        else state.flags.add(q.id);
-        renderQuestion();
-      });
-      document.getElementById('btnShowExpLatihan').addEventListener('click', () => {
-        document.getElementById('latihanExplanation').classList.toggle('hidden');
-      });
-
-      function openFinishModal() {
-        const unanswered = state.activeList.length - Object.keys(state.answers).length;
-        document.getElementById('confirmModalText').textContent = unanswered > 0
-          ? `Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin mengakhiri simulasi dan melihat nilai akhirmu?`
-          : 'Semua soal sudah terjawab! Siap melihat hasil dan pembahasan lengkapnya?';
-        document.getElementById('confirmModal').classList.remove('hidden');
-      }
-
-      document.getElementById('btnFinishExam').addEventListener('click', openFinishModal);
-      document.getElementById('btnCancelFinish').addEventListener('click', () => {
-        document.getElementById('confirmModal').classList.add('hidden');
-      });
-      document.getElementById('btnConfirmFinish').addEventListener('click', finishSimulation);
-
-      document.getElementById('btnBackMenu').addEventListener('click', () => {
-        if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
-        showView('viewStart');
-      });
-
-      document.getElementById('btnToggleScratch').addEventListener('click', () => {
-        const card = document.getElementById('scratchpadCard');
-        card.classList.toggle('hidden');
-        if (!card.classList.contains('hidden')) setTimeout(resizeScratch, 30);
-      });
-      document.getElementById('btnCloseScratch').addEventListener('click', () => {
-        document.getElementById('scratchpadCard').classList.add('hidden');
-      });
-      document.getElementById('btnClearScratch').addEventListener('click', () => {
-        sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
-      });
-
-      // Result screen buttons
-      document.getElementById('btnRetrySame').addEventListener('click', startSimulation);
-      document.getElementById('btnBackToStart').addEventListener('click', () => showView('viewStart'));
-      document.querySelectorAll('.rfilter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.reviewFilter = btn.dataset.rfilter;
-          document.querySelectorAll('.rfilter-btn').forEach(b => {
-            const on = b.dataset.rfilter === state.reviewFilter;
-            b.className = on
-              ? 'rfilter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white'
-              : 'rfilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
-          });
-          renderReviewList();
-        });
-      });
-
-      updatePreviewCount();
-    })();
+    // Init
+    updateStartCount();
   </script>
 </body>
 </html>
